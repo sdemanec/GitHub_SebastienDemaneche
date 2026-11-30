@@ -1,0 +1,24 @@
+# CONFIDENTIAL DATA
+data/
+*.csv
+*.xlsx
+*.xls
+*.sav
+*.dta
+*.rds
+*.RData
+
+# PRIVATE RESULTS
+results/private/
+figures/private/
+
+# RSTUDIO TEMPORARY FILES
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# CREDENTIALS
+.env
+*.pem
+*.key
