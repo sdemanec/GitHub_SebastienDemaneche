@@ -11,14 +11,20 @@ data/
 # PRIVATE RESULTS
 results/private/
 figures/private/
-
 # RSTUDIO TEMPORARY FILES
 .Rhistory
 .RData
 .Ruserdata
 .Rproj.user/
-
 # CREDENTIALS
 .env
 *.pem
 *.key
+# PROJECT DATA AND OUTPUTS
+Data/
+Figures/
+figures/
+outputs/
+# LOCAL CONFIGURATION
+config/config.R
+# LOCAL R OBJECTS
