@@ -1,0 +1,316 @@
+---
+output:
+  html_document: default
+  pdf_document: default
+---
+################################################################################################################
+# Auteur: Sebastien Demaneche
+# Data Incompleteness Risk - RMarkDown Verify data
+# Version 20261201
+################################################################################################################
+
+---
+title: "Data Incompleteness Risk Analysis Control"
+subtitle: "Reference 2020 and Projection 2025"
+author: "Sebastien Demaneche"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    number_sections: true
+    theme: readable
+---
+
+# 1. Purpose
+
+This report documents the preliminary quality checks performed
+on the confidential datasets used for the multivariate analysis.
+
+Two datasets are considered:
+
+- 2020: reference population used to establish the PCA space
+  and the seven reference clusters.
+- 2025: new observations to be projected into the reference
+  PCA space.
+
+The 2025 observations will not be used to recalibrate the
+reference PCA or to perform a new classification.
+
+No confidential observations or identifiers are displayed
+in this report.
+
+# 2. Configuration
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE
+)
+
+data_dir <- file.path("..", "Data")
+
+file_transcoding <- file.path(
+  data_dir,
+  "REF_TRANSCODAGE_Countriesanonymised.csv"
+)
+
+file_2020 <- file.path(
+  data_dir,
+  "Perc_of_vessels_complet_basisData2020.csv"
+)
+
+file_2025 <- file.path(
+  data_dir,
+  "Perc_of_vessels_complet_2025.csv"
+)
+```
+
+# 3. Source files availability
+
+```{r source-files}
+source_files <- data.frame(
+  Dataset = c("Transcoding", "Reference 2020", "Projection 2025"),
+  Available = file.exists(c(
+    file_transcoding,
+    file_2020,
+    file_2025
+  ))
+)
+
+knitr::kable(source_files)
+```
+
+```{r source-validation}
+if (!all(source_files$Available)) {
+  stop("One or more confidential source files are missing.")
+}
+```
+
+# 4. Data import
+
+```{r import-data}
+read_source <- function(path) {
+  read.csv(
+    path,
+    header = TRUE,
+    sep = ";",
+    dec = ".",
+    stringsAsFactors = FALSE
+  )
+}
+
+REF_TRSC_ano <- read_source(file_transcoding)
+TABLE_2020 <- read_source(file_2020)
+TABLE_2025 <- read_source(file_2025)
+```
+
+# 5. Structural checks
+
+## 5.1 Dataset dimensions
+
+```{r dimensions}
+dimensions <- data.frame(
+  Dataset = c("Transcoding", "Reference 2020", "Projection 2025"),
+  Rows = c(
+    nrow(REF_TRSC_ano),
+    nrow(TABLE_2020),
+    nrow(TABLE_2025)
+  ),
+  Columns = c(
+    ncol(REF_TRSC_ano),
+    ncol(TABLE_2020),
+    ncol(TABLE_2025)
+  )
+)
+
+knitr::kable(dimensions)
+```
+
+## 5.2 Required variables
+
+```{r required-variables}
+required_variables <- list(
+  Transcoding = c(
+    "Country_area",
+    "Country_area_ano",
+    "Country_area_clust"
+  ),
+  Reference_2020 = c("Country_area"),
+  Projection_2025 = c("Country_area")
+)
+
+check_variables <- function(data, required) {
+  data.frame(
+    Variable = required,
+    Available = required %in% names(data)
+  )
+}
+
+variable_checks <- do.call(
+  rbind,
+  lapply(names(required_variables), function(dataset) {
+    data <- switch(
+      dataset,
+      Transcoding = REF_TRSC_ano,
+      Reference_2020 = TABLE_2020,
+      Projection_2025 = TABLE_2025
+    )
+
+    result <- check_variables(
+      data,
+      required_variables[[dataset]]
+    )
+
+    result$Dataset <- dataset
+    result
+  })
+)
+
+knitr::kable(variable_checks)
+```
+
+```{r variable-validation}
+if (!all(variable_checks$Available)) {
+  stop("Required variables are missing.")
+}
+```
+
+# 6. Data quality checks
+
+## 6.1 Missing values
+
+```{r missing-values}
+missing_summary <- data.frame(
+  Dataset = c("Transcoding", "Reference 2020", "Projection 2025"),
+  Missing_Cells = c(
+    sum(is.na(REF_TRSC_ano)),
+    sum(is.na(TABLE_2020)),
+    sum(is.na(TABLE_2025))
+  )
+)
+
+knitr::kable(missing_summary)
+```
+
+## 6.2 Duplicate identifiers
+
+```{r duplicate-identifiers}
+count_duplicates <- function(data) {
+  sum(duplicated(data$Country_area[
+    !is.na(data$Country_area)
+  ]))
+}
+
+duplicate_summary <- data.frame(
+  Dataset = c("Transcoding", "Reference 2020", "Projection 2025"),
+  Duplicate_Identifiers = c(
+    count_duplicates(REF_TRSC_ano),
+    count_duplicates(TABLE_2020),
+    count_duplicates(TABLE_2025)
+  )
+)
+
+knitr::kable(duplicate_summary)
+```
+
+## 6.3 Missing identifiers
+
+```{r missing-identifiers}
+identifier_summary <- data.frame(
+  Dataset = c("Transcoding", "Reference 2020", "Projection 2025"),
+  Missing_Identifiers = c(
+    sum(is.na(REF_TRSC_ano$Country_area)),
+    sum(is.na(TABLE_2020$Country_area)),
+    sum(is.na(TABLE_2025$Country_area))
+  )
+)
+
+knitr::kable(identifier_summary)
+```
+
+# 7. Transcoding consistency
+
+The anonymised country-area reference table is used to
+connect the original identifiers with the anonymised
+and clustering identifiers.
+
+```{r transcoding-checks}
+lookup_ids <- unique(
+  REF_TRSC_ano$Country_area[
+    !is.na(REF_TRSC_ano$Country_area)
+  ]
+)
+
+check_mapping <- function(data, dataset_name) {
+
+  ids <- data$Country_area
+
+  data.frame(
+    Dataset = dataset_name,
+    Unmatched_Identifiers = sum(
+      !is.na(ids) & !(ids %in% lookup_ids)
+    )
+  )
+}
+
+mapping_summary <- rbind(
+  check_mapping(TABLE_2020, "Reference 2020"),
+  check_mapping(TABLE_2025, "Projection 2025")
+)
+
+knitr::kable(mapping_summary)
+```
+
+# 8. Audit summary
+
+The following indicators provide a preliminary overview
+of the quality and structural consistency of the source data.
+
+```{r audit-summary}
+audit_summary <- data.frame(
+  Check = c(
+    "Source files available",
+    "Required variables available",
+    "No missing identifiers",
+    "No duplicate identifiers",
+    "No unmatched identifiers"
+  ),
+
+  Result = c(
+    all(source_files$Available),
+    all(variable_checks$Available),
+    all(identifier_summary$Missing_Identifiers == 0),
+    all(duplicate_summary$Duplicate_Identifiers == 0),
+    all(mapping_summary$Unmatched_Identifiers == 0)
+  )
+)
+
+audit_summary$Status <- ifelse(
+  audit_summary$Result,
+  "PASS",
+  "REVIEW REQUIRED"
+)
+
+knitr::kable(audit_summary)
+```
+
+**Important:** A failed check does not necessarily mean
+that the analysis cannot proceed. It requires investigation
+and documentation before the relevant processing step.
+
+# 9. Methodological boundary
+
+The 2020 dataset defines the reference PCA space and
+the reference HCPC classification.
+
+The 2025 dataset is projected into this existing space.
+
+No new PCA or HCPC classification is performed on 2025.
+
+The new cluster centres are calculated from the projected
+coordinates according to the established methodology.
+
+
+

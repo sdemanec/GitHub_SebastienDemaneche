@@ -28,3 +28,7 @@ outputs/
 # LOCAL CONFIGURATION
 config/config.R
 # LOCAL R OBJECTS
+
+# PRIVATE LOCAL RESULTS
+Results/
+results/
