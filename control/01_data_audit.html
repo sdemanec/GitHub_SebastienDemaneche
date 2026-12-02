@@ -11,7 +11,7 @@
 
 <meta name="author" content="Sebastien Demaneche" />
 
-<meta name="date" content="2026-12-01" />
+<meta name="date" content="2026-02-12" />
 
 <title>Data Incompleteness Risk Analysis Control</title>
 
@@ -354,7 +354,7 @@ display: none;
 Control</h1>
 <h3 class="subtitle">Reference 2020 and Projection 2025</h3>
 <h4 class="author">Sebastien Demaneche</h4>
-<h4 class="date">2026-12-01</h4>
+<h4 class="date">02/12/2026</h4>
 
 </div>
 
@@ -378,25 +378,45 @@ Control</h1>
 <h1>1. Purpose</h1>
 <p>This report documents the preliminary quality checks performed on the
 confidential datasets used for the multivariate analysis.</p>
-<p>Two datasets are considered:</p>
+<p>Three source files are considered:</p>
 <ul>
-<li>2020: reference population used to establish the PCA space and the
-seven reference clusters.</li>
-<li>2025: new observations to be projected into the reference PCA
-space.</li>
+<li><strong>Transcoding:</strong> reference table linking the original,
+anonymised and clustering identifiers.</li>
+<li><strong>2020:</strong> reference population used to establish the
+PCA space and the seven reference clusters.</li>
+<li><strong>2025:</strong> new observations to be projected into the
+reference PCA space.</li>
 </ul>
-<p>The 2025 observations will not be used to recalibrate the reference
-PCA or to perform a new classification.</p>
-<p>No confidential observations or identifiers are displayed in this
-report.</p>
+<p>The methodological principles are:</p>
+<ul>
+<li>The 2020 dataset defines the reference PCA.</li>
+<li>The 2020 dataset defines the seven reference clusters.</li>
+<li>The 2025 dataset is projected into the existing 2020 PCA space.</li>
+<li>No new PCA or HCPC classification is performed on 2025.</li>
+</ul>
+<p>No confidential observations or individual identifiers are displayed
+in this report.</p>
 </div>
 <div id="configuration" class="section level1">
 <h1>2. Configuration</h1>
 </div>
 <div id="source-files-availability" class="section level1">
 <h1>3. Source files availability</h1>
+<p>The first control verifies the availability of the three confidential
+source files.</p>
 <pre class="r"><code>source_files &lt;- data.frame(
-  Dataset = c(&quot;Transcoding&quot;, &quot;Reference 2020&quot;, &quot;Projection 2025&quot;),
+  Dataset = c(
+    &quot;Transcoding&quot;,
+    &quot;Reference 2020&quot;,
+    &quot;Projection 2025&quot;
+  ),
+
+  File = c(
+    basename(file_transcoding),
+    basename(file_2020),
+    basename(file_2025)
+  ),
+
   Available = file.exists(c(
     file_transcoding,
     file_2020,
@@ -404,47 +424,64 @@ report.</p>
   ))
 )
 
-knitr::kable(source_files)</code></pre>
+knitr::kable(
+  source_files,
+  caption = &quot;Source files availability&quot;
+)</code></pre>
 <table>
+<caption>Source files availability</caption>
 <thead>
 <tr class="header">
 <th align="left">Dataset</th>
+<th align="left">File</th>
 <th align="left">Available</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td align="left">Transcoding</td>
+<td align="left">REF_TRANSCODAGE_Countriesanonymised.csv</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">Reference 2020</td>
+<td align="left">Perc_of_vessels_complet_basisData2020.csv</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">Projection 2025</td>
+<td align="left">Perc_of_vessels_complet_2025.csv</td>
 <td align="left">TRUE</td>
 </tr>
 </tbody>
 </table>
 <pre class="r"><code>if (!all(source_files$Available)) {
-  stop(&quot;One or more confidential source files are missing.&quot;)
+  stop(
+    &quot;One or more confidential source files are missing. &quot;,
+    &quot;Please check the Data directory.&quot;
+  )
 }</code></pre>
 </div>
 <div id="data-import" class="section level1">
 <h1>4. Data import</h1>
+<p>All files are imported using the same CSV configuration.</p>
 <pre class="r"><code>read_source &lt;- function(path) {
+
   read.csv(
-    path,
+    file = path,
     header = TRUE,
     sep = &quot;;&quot;,
     dec = &quot;.&quot;,
-    stringsAsFactors = FALSE
+    stringsAsFactors = FALSE,
+    check.names = FALSE
   )
+
 }
 
 REF_TRSC_ano &lt;- read_source(file_transcoding)
+
 TABLE_2020 &lt;- read_source(file_2020)
+
 TABLE_2025 &lt;- read_source(file_2025)</code></pre>
 </div>
 <div id="structural-checks" class="section level1">
@@ -452,21 +489,33 @@ TABLE_2025 &lt;- read_source(file_2025)</code></pre>
 <div id="dataset-dimensions" class="section level2">
 <h2>5.1 Dataset dimensions</h2>
 <pre class="r"><code>dimensions &lt;- data.frame(
-  Dataset = c(&quot;Transcoding&quot;, &quot;Reference 2020&quot;, &quot;Projection 2025&quot;),
+
+  Dataset = c(
+    &quot;Transcoding&quot;,
+    &quot;Reference 2020&quot;,
+    &quot;Projection 2025&quot;
+  ),
+
   Rows = c(
     nrow(REF_TRSC_ano),
     nrow(TABLE_2020),
     nrow(TABLE_2025)
   ),
+
   Columns = c(
     ncol(REF_TRSC_ano),
     ncol(TABLE_2020),
     ncol(TABLE_2025)
   )
+
 )
 
-knitr::kable(dimensions)</code></pre>
+knitr::kable(
+  dimensions,
+  caption = &quot;Dataset dimensions&quot;
+)</code></pre>
 <table>
+<caption>Dataset dimensions</caption>
 <thead>
 <tr class="header">
 <th align="left">Dataset</th>
@@ -495,82 +544,105 @@ knitr::kable(dimensions)</code></pre>
 </div>
 <div id="required-variables" class="section level2">
 <h2>5.2 Required variables</h2>
+<p>The three identifiers must be available in the transcoding table.</p>
+<p>The source identifier must be available in both analytical
+datasets.</p>
 <pre class="r"><code>required_variables &lt;- list(
+
   Transcoding = c(
-    &quot;Country_area&quot;,
-    &quot;Country_area_ano&quot;,
-    &quot;Country_area_clust&quot;
+    source_id,
+    anonymised_id,
+    cluster_id
   ),
-  Reference_2020 = c(&quot;Country_area&quot;),
-  Projection_2025 = c(&quot;Country_area&quot;)
+
+  Reference_2020 = c(
+    source_id
+  ),
+
+  Projection_2025 = c(
+    source_id
+  )
+
 )
 
-check_variables &lt;- function(data, required) {
-  data.frame(
-    Variable = required,
-    Available = required %in% names(data)
-  )
-}
+datasets &lt;- list(
+
+  Transcoding = REF_TRSC_ano,
+
+  Reference_2020 = TABLE_2020,
+
+  Projection_2025 = TABLE_2025
+
+)
 
 variable_checks &lt;- do.call(
+
   rbind,
-  lapply(names(required_variables), function(dataset) {
-    data &lt;- switch(
-      dataset,
-      Transcoding = REF_TRSC_ano,
-      Reference_2020 = TABLE_2020,
-      Projection_2025 = TABLE_2025
+
+  lapply(names(required_variables), function(dataset_name) {
+
+    required &lt;- required_variables[[dataset_name]]
+
+    available &lt;- required %in% names(datasets[[dataset_name]])
+
+    data.frame(
+      Dataset = dataset_name,
+      Variable = required,
+      Available = available
     )
 
-    result &lt;- check_variables(
-      data,
-      required_variables[[dataset]]
-    )
-
-    result$Dataset &lt;- dataset
-    result
   })
+
 )
 
-knitr::kable(variable_checks)</code></pre>
+knitr::kable(
+  variable_checks,
+  caption = &quot;Required variables availability&quot;
+)</code></pre>
 <table>
+<caption>Required variables availability</caption>
 <thead>
 <tr class="header">
+<th align="left">Dataset</th>
 <th align="left">Variable</th>
 <th align="left">Available</th>
-<th align="left">Dataset</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">Transcoding</td>
 <td align="left">Country_area</td>
 <td align="left">TRUE</td>
-<td align="left">Transcoding</td>
 </tr>
 <tr class="even">
+<td align="left">Transcoding</td>
 <td align="left">Country_area_ano</td>
 <td align="left">TRUE</td>
-<td align="left">Transcoding</td>
 </tr>
 <tr class="odd">
+<td align="left">Transcoding</td>
 <td align="left">Country_area_clust</td>
 <td align="left">TRUE</td>
-<td align="left">Transcoding</td>
 </tr>
 <tr class="even">
+<td align="left">Reference_2020</td>
 <td align="left">Country_area</td>
 <td align="left">TRUE</td>
-<td align="left">Reference_2020</td>
 </tr>
 <tr class="odd">
+<td align="left">Projection_2025</td>
 <td align="left">Country_area</td>
 <td align="left">TRUE</td>
-<td align="left">Projection_2025</td>
 </tr>
 </tbody>
 </table>
 <pre class="r"><code>if (!all(variable_checks$Available)) {
-  stop(&quot;Required variables are missing.&quot;)
+
+  stop(
+    &quot;Required variables are missing. &quot;,
+    &quot;Please check the source datasets.&quot;
+  )
+
 }</code></pre>
 </div>
 </div>
@@ -578,17 +650,30 @@ knitr::kable(variable_checks)</code></pre>
 <h1>6. Data quality checks</h1>
 <div id="missing-values" class="section level2">
 <h2>6.1 Missing values</h2>
+<p>This control counts missing cells without displaying individual
+observations.</p>
 <pre class="r"><code>missing_summary &lt;- data.frame(
-  Dataset = c(&quot;Transcoding&quot;, &quot;Reference 2020&quot;, &quot;Projection 2025&quot;),
+
+  Dataset = c(
+    &quot;Transcoding&quot;,
+    &quot;Reference 2020&quot;,
+    &quot;Projection 2025&quot;
+  ),
+
   Missing_Cells = c(
     sum(is.na(REF_TRSC_ano)),
     sum(is.na(TABLE_2020)),
     sum(is.na(TABLE_2025))
   )
+
 )
 
-knitr::kable(missing_summary)</code></pre>
+knitr::kable(
+  missing_summary,
+  caption = &quot;Missing values by dataset&quot;
+)</code></pre>
 <table>
+<caption>Missing values by dataset</caption>
 <thead>
 <tr class="header">
 <th align="left">Dataset</th>
@@ -611,60 +696,46 @@ knitr::kable(missing_summary)</code></pre>
 </tbody>
 </table>
 </div>
-<div id="duplicate-identifiers" class="section level2">
-<h2>6.2 Duplicate identifiers</h2>
-<pre class="r"><code>count_duplicates &lt;- function(data) {
-  sum(duplicated(data$Country_area[
-    !is.na(data$Country_area)
-  ]))
+<div id="missing-identifiers" class="section level2">
+<h2>6.2 Missing identifiers</h2>
+<p>Missing identifiers include both NA and empty strings.</p>
+<pre class="r"><code>count_missing_ids &lt;- function(data, variable) {
+
+  ids &lt;- data[[variable]]
+
+  sum(
+    is.na(ids) |
+      trimws(as.character(ids)) == &quot;&quot;
+  )
+
 }
 
-duplicate_summary &lt;- data.frame(
-  Dataset = c(&quot;Transcoding&quot;, &quot;Reference 2020&quot;, &quot;Projection 2025&quot;),
-  Duplicate_Identifiers = c(
-    count_duplicates(REF_TRSC_ano),
-    count_duplicates(TABLE_2020),
-    count_duplicates(TABLE_2025)
-  )
-)
+identifier_summary &lt;- data.frame(
 
-knitr::kable(duplicate_summary)</code></pre>
-<table>
-<thead>
-<tr class="header">
-<th align="left">Dataset</th>
-<th align="right">Duplicate_Identifiers</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="left">Transcoding</td>
-<td align="right">0</td>
-</tr>
-<tr class="even">
-<td align="left">Reference 2020</td>
-<td align="right">0</td>
-</tr>
-<tr class="odd">
-<td align="left">Projection 2025</td>
-<td align="right">0</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div id="missing-identifiers" class="section level2">
-<h2>6.3 Missing identifiers</h2>
-<pre class="r"><code>identifier_summary &lt;- data.frame(
-  Dataset = c(&quot;Transcoding&quot;, &quot;Reference 2020&quot;, &quot;Projection 2025&quot;),
+  Dataset = c(
+    &quot;Transcoding&quot;,
+    &quot;Reference 2020&quot;,
+    &quot;Projection 2025&quot;
+  ),
+
   Missing_Identifiers = c(
-    sum(is.na(REF_TRSC_ano$Country_area)),
-    sum(is.na(TABLE_2020$Country_area)),
-    sum(is.na(TABLE_2025$Country_area))
+
+    count_missing_ids(REF_TRSC_ano, source_id),
+
+    count_missing_ids(TABLE_2020, source_id),
+
+    count_missing_ids(TABLE_2025, source_id)
+
   )
+
 )
 
-knitr::kable(identifier_summary)</code></pre>
+knitr::kable(
+  identifier_summary,
+  caption = &quot;Missing source identifiers&quot;
+)</code></pre>
 <table>
+<caption>Missing source identifiers</caption>
 <thead>
 <tr class="header">
 <th align="left">Dataset</th>
@@ -687,36 +758,272 @@ knitr::kable(identifier_summary)</code></pre>
 </tbody>
 </table>
 </div>
+<div id="duplicate-identifiers" class="section level2">
+<h2>6.3 Duplicate identifiers</h2>
+<p>Duplicate identifiers are counted after excluding missing and empty
+identifiers.</p>
+<pre class="r"><code>count_duplicates &lt;- function(data, variable) {
+
+  ids &lt;- trimws(
+    as.character(data[[variable]])
+  )
+
+  ids &lt;- ids[
+    !is.na(ids) &amp; ids != &quot;&quot;
+  ]
+
+  sum(duplicated(ids))
+
+}
+
+duplicate_summary &lt;- data.frame(
+
+  Dataset = c(
+    &quot;Transcoding&quot;,
+    &quot;Reference 2020&quot;,
+    &quot;Projection 2025&quot;
+  ),
+
+  Duplicate_Identifiers = c(
+
+    count_duplicates(REF_TRSC_ano, source_id),
+
+    count_duplicates(TABLE_2020, source_id),
+
+    count_duplicates(TABLE_2025, source_id)
+
+  )
+
+)
+
+knitr::kable(
+  duplicate_summary,
+  caption = &quot;Duplicate source identifiers&quot;
+)</code></pre>
+<table>
+<caption>Duplicate source identifiers</caption>
+<thead>
+<tr class="header">
+<th align="left">Dataset</th>
+<th align="right">Duplicate_Identifiers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Transcoding</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Reference 2020</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Projection 2025</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 <div id="transcoding-consistency" class="section level1">
 <h1>7. Transcoding consistency</h1>
-<p>The anonymised country-area reference table is used to connect the
-original identifiers with the anonymised and clustering identifiers.</p>
-<pre class="r"><code>lookup_ids &lt;- unique(
-  REF_TRSC_ano$Country_area[
-    !is.na(REF_TRSC_ano$Country_area)
-  ]
+<div id="mapping-completeness" class="section level2">
+<h2>7.1 Mapping completeness</h2>
+<p>The transcoding table connects three levels of identification:</p>
+<ul>
+<li>Original source identifier: Country_area</li>
+<li>Anonymised identifier: Country_area_ano</li>
+<li>Clustering identifier: Country_area_clust</li>
+</ul>
+<pre class="r"><code>mapping_completeness &lt;- data.frame(
+
+  Identifier = c(
+    source_id,
+    anonymised_id,
+    cluster_id
+  ),
+
+  Missing_Values = c(
+
+    count_missing_ids(REF_TRSC_ano, source_id),
+
+    count_missing_ids(REF_TRSC_ano, anonymised_id),
+
+    count_missing_ids(REF_TRSC_ano, cluster_id)
+
+  ),
+
+  Duplicate_Values = c(
+
+    count_duplicates(REF_TRSC_ano, source_id),
+
+    count_duplicates(REF_TRSC_ano, anonymised_id),
+
+    count_duplicates(REF_TRSC_ano, cluster_id)
+
+  )
+
 )
 
-check_mapping &lt;- function(data, dataset_name) {
+knitr::kable(
+  mapping_completeness,
+  caption = &quot;Transcoding identifiers quality&quot;
+)</code></pre>
+<table>
+<caption>Transcoding identifiers quality</caption>
+<thead>
+<tr class="header">
+<th align="left">Identifier</th>
+<th align="right">Missing_Values</th>
+<th align="right">Duplicate_Values</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Country_area</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Country_area_ano</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Country_area_clust</td>
+<td align="right">0</td>
+<td align="right">23</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Methodological note:</strong> Duplicate
+<code>Country_area</code> values can create multiple matches during a
+merge and therefore require investigation.</p>
+<p>Duplicate <code>Country_area_ano</code> values also require
+investigation if the anonymised identifier is intended to be unique.</p>
+<p>Duplicate <code>Country_area_clust</code> values are not
+automatically errors: several observations may legitimately belong to
+the same cluster.</p>
+</div>
+<div id="mapping-uniqueness" class="section level2">
+<h2>7.2 Mapping uniqueness</h2>
+<pre class="r"><code>mapping_source_duplicates &lt;- count_duplicates(
+  REF_TRSC_ano,
+  source_id
+)
 
-  ids &lt;- data$Country_area
+mapping_source_missing &lt;- count_missing_ids(
+  REF_TRSC_ano,
+  source_id
+)
 
-  data.frame(
-    Dataset = dataset_name,
-    Unmatched_Identifiers = sum(
-      !is.na(ids) &amp; !(ids %in% lookup_ids)
+mapping_unique &lt;- (
+  mapping_source_duplicates == 0 &amp;&amp;
+    mapping_source_missing == 0
+)
+
+mapping_uniqueness &lt;- data.frame(
+
+  Check = c(
+    &quot;Unique Country_area&quot;,
+    &quot;Complete Country_area&quot;
+  ),
+
+  Result = c(
+    mapping_source_duplicates == 0,
+    mapping_source_missing == 0
+  )
+
+)
+
+mapping_uniqueness$Status &lt;- ifelse(
+  mapping_uniqueness$Result,
+  &quot;PASS&quot;,
+  &quot;REVIEW REQUIRED&quot;
+)
+
+knitr::kable(
+  mapping_uniqueness,
+  caption = &quot;Source mapping uniqueness&quot;
+)</code></pre>
+<table>
+<caption>Source mapping uniqueness</caption>
+<thead>
+<tr class="header">
+<th align="left">Check</th>
+<th align="left">Result</th>
+<th align="left">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Unique Country_area</td>
+<td align="left">TRUE</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="even">
+<td align="left">Complete Country_area</td>
+<td align="left">TRUE</td>
+<td align="left">PASS</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="unmatched-identifiers" class="section level2">
+<h2>7.3 Unmatched identifiers</h2>
+<p>This control verifies whether the identifiers in the 2020 and 2025
+datasets exist in the transcoding table.</p>
+<pre class="r"><code>lookup_ids &lt;- unique(
+
+  trimws(
+    as.character(
+      REF_TRSC_ano[[source_id]]
     )
   )
-}
 
-mapping_summary &lt;- rbind(
-  check_mapping(TABLE_2020, &quot;Reference 2020&quot;),
-  check_mapping(TABLE_2025, &quot;Projection 2025&quot;)
 )
 
-knitr::kable(mapping_summary)</code></pre>
+lookup_ids &lt;- lookup_ids[
+  !is.na(lookup_ids) &amp; lookup_ids != &quot;&quot;
+]
+
+count_unmatched &lt;- function(data, variable) {
+
+  ids &lt;- trimws(
+    as.character(data[[variable]])
+  )
+
+  valid_ids &lt;- !is.na(ids) &amp; ids != &quot;&quot;
+
+  sum(
+    valid_ids &amp; !(ids %in% lookup_ids)
+  )
+
+}
+
+mapping_summary &lt;- data.frame(
+
+  Dataset = c(
+    &quot;Reference 2020&quot;,
+    &quot;Projection 2025&quot;
+  ),
+
+  Unmatched_Identifiers = c(
+
+    count_unmatched(TABLE_2020, source_id),
+
+    count_unmatched(TABLE_2025, source_id)
+
+  )
+
+)
+
+knitr::kable(
+  mapping_summary,
+  caption = &quot;Unmatched identifiers&quot;
+)</code></pre>
 <table>
+<caption>Unmatched identifiers</caption>
 <thead>
 <tr class="header">
 <th align="left">Dataset</th>
@@ -735,36 +1042,234 @@ knitr::kable(mapping_summary)</code></pre>
 </tbody>
 </table>
 </div>
-<div id="audit-summary" class="section level1">
-<h1>8. Audit summary</h1>
-<p>The following indicators provide a preliminary overview of the
-quality and structural consistency of the source data.</p>
+<div id="merge-validation" class="section level2">
+<h2>7.4 Merge validation</h2>
+<p>Before performing any merge, the mapping table must have unique and
+complete source identifiers.</p>
+<p>The following control estimates the number of observations that can
+be matched without actually displaying them.</p>
+<pre class="r"><code>validate_merge &lt;- function(data, mapping, dataset_name) {
+
+  ids &lt;- trimws(
+    as.character(data[[source_id]])
+  )
+
+  valid_ids &lt;- !is.na(ids) &amp; ids != &quot;&quot;
+
+  data.frame(
+
+    Dataset = dataset_name,
+
+    Source_Rows = nrow(data),
+
+    Valid_Identifiers = sum(valid_ids),
+
+    Matched_Rows = sum(
+      valid_ids &amp; ids %in% lookup_ids
+    ),
+
+    Unmatched_Rows = sum(
+      valid_ids &amp; !(ids %in% lookup_ids)
+    ),
+
+    Missing_Identifiers = sum(!valid_ids),
+
+    Mapping_Duplicates = count_duplicates(
+      mapping,
+      source_id
+    )
+
+  )
+
+}
+
+merge_validation &lt;- rbind(
+
+  validate_merge(
+    TABLE_2020,
+    REF_TRSC_ano,
+    &quot;Reference 2020&quot;
+  ),
+
+  validate_merge(
+    TABLE_2025,
+    REF_TRSC_ano,
+    &quot;Projection 2025&quot;
+  )
+
+)
+
+knitr::kable(
+  merge_validation,
+  caption = &quot;Merge validation&quot;
+)</code></pre>
+<table>
+<caption>Merge validation</caption>
+<colgroup>
+<col width="14%" />
+<col width="10%" />
+<col width="15%" />
+<col width="11%" />
+<col width="13%" />
+<col width="17%" />
+<col width="16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Dataset</th>
+<th align="right">Source_Rows</th>
+<th align="right">Valid_Identifiers</th>
+<th align="right">Matched_Rows</th>
+<th align="right">Unmatched_Rows</th>
+<th align="right">Missing_Identifiers</th>
+<th align="right">Mapping_Duplicates</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Reference 2020</td>
+<td align="right">32</td>
+<td align="right">32</td>
+<td align="right">32</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Projection 2025</td>
+<td align="right">26</td>
+<td align="right">26</td>
+<td align="right">26</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="reference-cluster-preparation" class="section level1">
+<h1>8. Reference cluster preparation</h1>
+<p>The reference methodology retains seven clusters.</p>
+<p>At this stage, the control report verifies the availability of the
+clustering identifier in the transcoding table.</p>
+<p>No classification is recalculated here.</p>
+<pre class="r"><code>cluster_values &lt;- unique(
+
+  trimws(
+    as.character(
+      REF_TRSC_ano[[cluster_id]]
+    )
+  )
+
+)
+
+cluster_values &lt;- cluster_values[
+  !is.na(cluster_values) &amp;
+    cluster_values != &quot;&quot;
+]
+
+cluster_summary &lt;- data.frame(
+
+  Expected_Reference_Clusters = n_reference_clusters,
+
+  Observed_Cluster_Labels = length(cluster_values),
+
+  Cluster_Labels_Available = length(cluster_values) &gt; 0
+
+)
+
+knitr::kable(
+  cluster_summary,
+  caption = &quot;Reference cluster identifier availability&quot;
+)</code></pre>
+<table>
+<caption>Reference cluster identifier availability</caption>
+<colgroup>
+<col width="36%" />
+<col width="31%" />
+<col width="32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="right">Expected_Reference_Clusters</th>
+<th align="right">Observed_Cluster_Labels</th>
+<th align="left">Cluster_Labels_Available</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">7</td>
+<td align="right">35</td>
+<td align="left">TRUE</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Important:</strong> The number of distinct
+<code>Country_area_clust</code> identifiers is not necessarily the
+number of HCPC clusters. The seven reference groups will be verified
+against the actual 2020 HCPC classification during the multivariate
+analysis.</p>
+</div>
+<div id="global-audit-summary" class="section level1">
+<h1>9. Global audit summary</h1>
+<p>The following table summarises the principal quality controls.</p>
 <pre class="r"><code>audit_summary &lt;- data.frame(
+
   Check = c(
+
     &quot;Source files available&quot;,
+
     &quot;Required variables available&quot;,
-    &quot;No missing identifiers&quot;,
-    &quot;No duplicate identifiers&quot;,
-    &quot;No unmatched identifiers&quot;
+
+    &quot;No missing source identifiers&quot;,
+
+    &quot;No duplicate source identifiers&quot;,
+
+    &quot;Unique transcoding source identifier&quot;,
+
+    &quot;No unmatched identifiers&quot;,
+
+    &quot;No missing mapping identifiers&quot;
+
   ),
 
   Result = c(
+
     all(source_files$Available),
+
     all(variable_checks$Available),
+
     all(identifier_summary$Missing_Identifiers == 0),
+
     all(duplicate_summary$Duplicate_Identifiers == 0),
-    all(mapping_summary$Unmatched_Identifiers == 0)
+
+    mapping_unique,
+
+    all(mapping_summary$Unmatched_Identifiers == 0),
+
+    all(mapping_completeness$Missing_Values == 0)
+
   )
+
 )
 
 audit_summary$Status &lt;- ifelse(
+
   audit_summary$Result,
+
   &quot;PASS&quot;,
+
   &quot;REVIEW REQUIRED&quot;
+
 )
 
-knitr::kable(audit_summary)</code></pre>
+knitr::kable(
+  audit_summary,
+  caption = &quot;Global data quality audit&quot;
+)</code></pre>
 <table>
+<caption>Global data quality audit</caption>
 <thead>
 <tr class="header">
 <th align="left">Check</th>
@@ -784,34 +1289,91 @@ knitr::kable(audit_summary)</code></pre>
 <td align="left">PASS</td>
 </tr>
 <tr class="odd">
-<td align="left">No missing identifiers</td>
+<td align="left">No missing source identifiers</td>
 <td align="left">TRUE</td>
 <td align="left">PASS</td>
 </tr>
 <tr class="even">
-<td align="left">No duplicate identifiers</td>
+<td align="left">No duplicate source identifiers</td>
 <td align="left">TRUE</td>
 <td align="left">PASS</td>
 </tr>
 <tr class="odd">
+<td align="left">Unique transcoding source identifier</td>
+<td align="left">TRUE</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="even">
 <td align="left">No unmatched identifiers</td>
+<td align="left">TRUE</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="odd">
+<td align="left">No missing mapping identifiers</td>
 <td align="left">TRUE</td>
 <td align="left">PASS</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Important:</strong> A failed check does not necessarily mean
-that the analysis cannot proceed. It requires investigation and
-documentation before the relevant processing step.</p>
+<div id="audit-interpretation" class="section level2">
+<h2>9.1 Audit interpretation</h2>
+<pre class="r"><code>audit_pass &lt;- all(audit_summary$Result)
+
+if (audit_pass) {
+
+  cat(
+    &quot;All mandatory preliminary checks have passed. &quot;,
+    &quot;The datasets can proceed to the next validation stage.&quot;
+  )
+
+} else {
+
+  cat(
+    &quot;Some preliminary checks require investigation. &quot;,
+    &quot;Please review the corresponding sections before proceeding.&quot;
+  )
+
+}</code></pre>
+<pre><code>All mandatory preliminary checks have passed.  The datasets can proceed to the next validation stage.</code></pre>
+<p>A failed check does not necessarily mean that the analysis cannot
+proceed.</p>
+<p>However, any issue affecting identifier uniqueness, mapping
+completeness or observation matching must be investigated before the
+analytical datasets are merged.</p>
+</div>
 </div>
 <div id="methodological-boundary" class="section level1">
-<h1>9. Methodological boundary</h1>
-<p>The 2020 dataset defines the reference PCA space and the reference
-HCPC classification.</p>
-<p>The 2025 dataset is projected into this existing space.</p>
-<p>No new PCA or HCPC classification is performed on 2025.</p>
-<p>The new cluster centres are calculated from the projected coordinates
-according to the established methodology.</p>
+<h1>10. Methodological boundary</h1>
+<p>The 2020 dataset defines the reference population.</p>
+<p>The reference PCA will be calculated using the selected quantitative
+variables from 2020.</p>
+<p>The HCPC classification will retain the seven reference groups.</p>
+<p>The 2025 observations will subsequently be projected into the
+existing 2020 PCA space.</p>
+<p>The following principles will apply:</p>
+<ol style="list-style-type: decimal">
+<li>No recalibration of the reference PCA using 2025.</li>
+<li>No new HCPC classification using 2025.</li>
+<li>Preservation of the seven reference groups.</li>
+<li>Comparison of individual coordinates and group centres between the
+reference and projection datasets.</li>
+</ol>
+</div>
+<div id="next-analytical-steps" class="section level1">
+<h1>11. Next analytical steps</h1>
+<p>The next stages of the project will be:</p>
+<ul>
+<li>Validation of quantitative variables and their formats.</li>
+<li>Verification of missing values in the PCA variables.</li>
+<li>Construction of the 2020 reference dataset.</li>
+<li>Calculation of the reference PCA.</li>
+<li>HCPC classification with seven groups.</li>
+<li>Projection of 2025 observations into the reference PCA.</li>
+<li>Calculation and comparison of group centres.</li>
+<li>Production of comparison figures and tables.</li>
+</ul>
+<p>The present report is restricted to preliminary data quality and
+structural validation.</p>
 </div>
 
 
