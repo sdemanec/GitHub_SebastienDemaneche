@@ -202,6 +202,264 @@ p <- p +
     ylim = c(-80,100))
 p
 
+COORD2 <- COORD[COORD$clust %in% c("2","2new"),]
+COORD2c <- COORDc[COORDc$clust %in% c("2","2new"),]
+ggpubr::show_point_shapes()
+p <- ggpubr::ggscatter(COORD2, "Dim.1", "Dim.2",
+                       color="clust", size = 5, 
+                       palette = c("#FF0000","#B22222"),
+                       shape = "clust",
+                       point = "point" %in% c("point", "text"), 
+                       label = rownames(COORD2),
+                       font.label = 12, repel = TRUE,
+                       ellipse = FALSE, ellipse.type = "convex",
+                       ellipse.alpha = 0.2, ellipse.level = 0.95,
+                       mean.point=FALSE,
+                       main = "Clusters2 map", xlab = "Dim1 (36.2%)", ylab = "Dim2 (15.5%)",
+                       ggtheme = theme_minimal()
+)
+p <- p +  
+  geom_mark_hull(
+    data=COORD2c,
+    aes(x = Dim.1, y = Dim.2, group = clust, fill = clust, color=clust),
+    concavity = 4,
+    expand = unit(2,"mm"),
+    alpha = 0.15,
+    linewidth = 0.05,
+    show.legend=FALSE
+  ) + 
+  scale_shape_manual(values = c(2,2)) +
+  coord_cartesian(
+    xlim = c(-125,0),
+    ylim = c(-80,100))
+p
+#33CC33
+
+COORD3 <- COORD[COORD$clust %in% c("3","3new"),]
+COORD3c <- COORDc[COORDc$clust %in% c("3","3new"),]
+ggpubr::show_point_shapes()
+p <- ggpubr::ggscatter(COORD3, "Dim.1", "Dim.2",
+                       color="clust", size = 5, 
+                       palette = c("#00FF00","#228B22"),
+                       shape = "clust",
+                       point = "point" %in% c("point", "text"), 
+                       label = rownames(COORD3),
+                       font.label = 12, repel = TRUE,
+                       ellipse = FALSE, ellipse.type = "convex",
+                       ellipse.alpha = 0.2, ellipse.level = 0.95,
+                       mean.point=FALSE,
+                       main = "Clusters3 map", xlab = "Dim1 (36.2%)", ylab = "Dim2 (15.5%)",
+                       ggtheme = theme_minimal()
+)
+p <- p +  
+  geom_mark_hull(
+    data=COORD3c,
+    aes(x = Dim.1, y = Dim.2, group = clust, fill = clust,color=clust),
+    concavity = 4,
+    expand = unit(2,"mm"),
+    alpha = 0.15,
+    linewidth = 0.05,
+    show.legend=FALSE
+  ) + 
+  scale_shape_manual(values = c(3,3))+
+  coord_cartesian(
+    xlim = c(-75,50),
+    ylim = c(-40,60))
+p
+
+COORD4 <- COORD[COORD$clust %in% c("4","4new"),]
+COORD4c <- COORDc[COORDc$clust %in% c("4","4new"),]
+ggpubr::show_point_shapes()
+p <- ggpubr::ggscatter(COORD4, "Dim.1", "Dim.2",
+                       color="clust", size = 5, 
+                       palette = c("#0000FF","#1F3A93"),
+                       shape = "clust",
+                       point = "point" %in% c("point", "text"), 
+                       label = rownames(COORD4),
+                       font.label = 12, repel = TRUE,
+                       ellipse = FALSE, ellipse.type = "convex",
+                       ellipse.alpha = 0.2, ellipse.level = 0.95,
+                       mean.point=FALSE,
+                       main = "Clusters4 map", xlab = "Dim1 (36.2%)", ylab = "Dim2 (15.5%)",
+                       ggtheme = theme_minimal()
+)
+p <- p +  
+  geom_mark_hull(
+    data=COORD4c,
+    aes(x = Dim.1, y = Dim.2, group = clust, fill = clust,color=clust),
+    concavity = 4,
+    expand = unit(2,"mm"),
+    alpha = 0.15,
+    linewidth = 0.05,
+    show.legend=FALSE
+  ) + 
+  scale_shape_manual(values = c(4,4))+
+  coord_cartesian(
+    xlim = c(-125,100),
+    ylim = c(-80,100))
+p
+
+
+COORD5 <- COORD[COORD$clust %in% c("5","5new"),]
+COORD5c <- COORDc[COORDc$clust %in% c("5","5new"),]
+ggpubr::show_point_shapes()
+p <- ggpubr::ggscatter(COORD5, "Dim.1", "Dim.2",
+                       color="clust", size = 5, 
+                       palette = c("#25FDE9","#168A8A"),
+                       shape = "clust",
+                       point = "point" %in% c("point", "text"), 
+                       label = rownames(COORD5),
+                       font.label = 12, repel = TRUE,
+                       ellipse = FALSE, ellipse.type = "convex",
+                       ellipse.alpha = 0.2, ellipse.level = 0.95,
+                       mean.point=FALSE,
+                       main = "Clusters5 map", xlab = "Dim1 (36.2%)", ylab = "Dim2 (15.5%)",
+                       ggtheme = theme_minimal()
+)
+p <- p +  
+  geom_mark_hull(
+    data=COORD5c,
+    aes(x = Dim.1, y = Dim.2, group = clust, fill = clust,color=clust),
+    concavity = 4,
+    expand = unit(2,"mm"),
+    alpha = 0.15,
+    linewidth = 0.05,
+    show.legend=FALSE
+  ) + 
+  scale_shape_manual(values = c(5,5))+
+  coord_cartesian(
+    xlim = c(-100,80),
+    ylim = c(0,100))
+p
+
+COORD6 <- COORD[COORD$clust %in% c("6","6new"),]
+COORD6c <- COORDc[COORDc$clust %in% c("6","6new"),]
+ggpubr::show_point_shapes()
+p <- ggpubr::ggscatter(COORD6, "Dim.1", "Dim.2",
+                       color="clust", size = 5, 
+                       palette = c("#DF73FF","#DF73FF"),
+                       shape = "clust",
+                       point = "point" %in% c("point", "text"), 
+                       label = rownames(COORD6),
+                       font.label = 12, repel = TRUE,
+                       ellipse = FALSE, ellipse.type = "convex",
+                       ellipse.alpha = 0.2, ellipse.level = 0.95,
+                       mean.point=FALSE,
+                       main = "Clusters6 map", xlab = "Dim1 (36.2%)", ylab = "Dim2 (15.5%)",
+                       ggtheme = theme_minimal()
+)
+p <- p +  
+  geom_mark_hull(
+    data = COORD6c,
+    aes(x = Dim.1, y = Dim.2, group = clust, fill = clust,color=clust),
+    concavity = 4,
+    expand = unit(2,"mm"),
+    alpha = 0.15,
+    linewidth = 0.05,
+    show.legend=FALSE
+  ) + 
+  scale_shape_manual(values = c(6,6))+
+  coord_cartesian(
+    xlim = c(-125,100),
+    ylim = c(-80,100))
+p
+
+COORD7 <- COORD[COORD$clust %in% c("7","7new"),]
+COORD7c <- COORDc[COORDc$clust %in% c("7","7new"),]
+ggpubr::show_point_shapes()
+p <- ggpubr::ggscatter(COORD7, "Dim.1", "Dim.2",
+                       color="clust", size = 5, 
+                       palette = c("#9E9E9E","#666666"),
+                       shape = "clust",
+                       point = "point" %in% c("point", "text"), 
+                       label = rownames(COORD7),
+                       font.label = 12, repel = TRUE,
+                       ellipse = FALSE, ellipse.type = "convex",
+                       ellipse.alpha = 0.2, ellipse.level = 0.95,
+                       mean.point=FALSE,
+                       main = "Clusters7 map", xlab = "Dim1 (36.2%)", ylab = "Dim2 (15.5%)",
+                       ggtheme = theme_minimal()
+)
+p <- p +  
+  geom_mark_hull(
+    data = COORD7c,
+    aes(x = Dim.1, y = Dim.2, group = clust, fill = clust,color=clust),
+    concavity = 4,
+    expand = unit(2,"mm"),
+    alpha = 0.15,
+    linewidth = 0.05,
+    show.legend=FALSE
+  ) + 
+  scale_shape_manual(values = c(7,7))+
+  coord_cartesian(
+    xlim = c(0,100),
+    ylim = c(-40,60))
+p
+
+
+COORD73 <- COORD[COORD$clust %in% c("7-3","7-3new"),]
+COORD73c <- COORDc[COORDc$clust %in% c("7-3","7-3new"),]
+ggpubr::show_point_shapes()
+p <- ggpubr::ggscatter(COORD73, "Dim.1", "Dim.2",
+                       color="clust", size = 5, 
+                       palette = c("#7E997E","#566B45"),
+                       shape = "clust",
+                       point = "point" %in% c("point", "text"), 
+                       label = rownames(COORD73),
+                       font.label = 12, repel = TRUE,
+                       ellipse = FALSE, ellipse.type = "convex",
+                       ellipse.alpha = 0.2, ellipse.level = 0.95,
+                       mean.point=FALSE,
+                       main = "Clusters 7&3 map", xlab = "Dim1 (36.2%)", ylab = "Dim2 (15.5%)",
+                       ggtheme = theme_minimal()
+)
+p <- p +  
+  geom_mark_hull(
+    data = COORD73c,
+    aes(x = Dim.1, y = Dim.2, group = clust, fill = clust,color=clust),
+    concavity = 4,
+    expand = unit(2,"mm"),
+    alpha = 0.15,
+    linewidth = 0.05,
+    show.legend=FALSE
+  ) + 
+  scale_shape_manual(values = c(8,8)) +
+  coord_cartesian(
+    xlim = c(-125,100),
+    ylim = c(-60,80))
+p
+
+COORD37 <- COORD[COORD$clust %in% c("3","3new","7","7new"),]
+COORD37c <- COORDc[COORDc$clust %in% c("3","3new","7","7new"),]
+ggpubr::show_point_shapes()
+p <- ggpubr::ggscatter(COORD37, "Dim.1", "Dim.2",
+                       color="clust", size = 5, 
+                       palette = c("#00FF00","#9E9E9E","#228B22","#666666"),
+                       shape = "clust",
+                       point = "point" %in% c("point", "text"), 
+                       label = rownames(COORD37),
+                       font.label = 12, repel = TRUE,
+                       ellipse = FALSE, ellipse.type = "convex",
+                       ellipse.alpha = 0.2, ellipse.level = 0.95,
+                       mean.point=FALSE,
+                       main = "Clusters 3&7 map", xlab = "Dim1 (36.2%)", ylab = "Dim2 (15.5%)",
+                       ggtheme = theme_minimal()
+)
+p <- p +  
+  geom_mark_hull(
+    data=COORD37c,
+    aes(x = Dim.1, y = Dim.2, group = clust, fill = clust,color=clust),
+    concavity = 4,
+    expand = unit(2,"mm"),
+    alpha = 0.15,
+    linewidth = 0.05,
+    show.legend=FALSE
+  ) + 
+  scale_shape_manual(values = c(3,7,3,7))+
+  coord_cartesian(
+    xlim = c(-75,100),
+    ylim = c(-40,60))
+p
 
 
 
