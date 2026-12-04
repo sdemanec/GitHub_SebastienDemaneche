@@ -1,33 +1,51 @@
 
-path_file = paste ("./Data/Perc_of_vessels_complet_basisData2020.csv",sep="")
+#### Read Data reference 2020
+path_file = paste ("./Data/Data_ref2020/Perc_of_vessels_complet_basisData2020.csv",sep="")
 path_file
-TABLE <- read.csv(path_file,head=TRUE,sep=";",dec=".")
-dim(TABLE)
-TABLE <- merge(TABLE,REF_TRSC_ano,nby=c("Country_area"))
-dim(TABLE)
-colnames(TABLE)
-TABLE <- TABLE[,c(38,2:37)]
-colnames(TABLE)
-colnames(TABLE)[1] <- "Country_area"
-colnames(TABLE)
-head(TABLE)
-dim(TABLE)
-table(TABLE$Country_area)
-table(TABLE$Year_max)
-table(TABLE$Scientific_estimates)
-table(TABLE$LSF)
+DATA_ref2020 <- read.csv(path_file,head=TRUE,sep=";",dec=".")
+head(DATA_ref2020)
+dim(DATA_ref2020)
+colnames(DATA_ref2020)
 
-TABLE$ind.sup <- "NON"
-dim(TABLE)
-head(TABLE)
-TABLE <- TABLE[order(TABLE$ind.sup,TABLE$Country_area),]
-table(TABLE$ind.sup)
-unique(TABLE[TABLE$ind.sup == "NON",c("Country_area")])
-unique(TABLE[TABLE$ind.sup == "OUI",c("Country_area")])
+##### Anonymised countries - merge with "REF_TRSC_countriesano"
+dim(DATA_ref2020)
+DATA_ref2020 <- merge(DATA_ref2020,REF_TRSC_countriesano,by=c("Country_area"))
+dim(DATA_ref2020)
+head(DATA_ref2020)
+colnames(DATA_ref2020)
 
-head(TABLE)
-colnames(TABLE)
-TABLE_ACP3 <- TABLE[,c(2,12,6:10,20,14:18,28,22:26,36,30:34)]
-row.names(TABLE_ACP3) <- TABLE$Country_area
-head(TABLE_ACP3)
-dim(TABLE_ACP3)
+##### Country_area_ano replaced Country_area
+colnames(DATA_ref2020)
+dim(DATA_ref2020)
+DATA_ref2020 <- DATA_ref2020[,c(38,2:37)]
+DATA_ref2020 <- DATA_ref2020[order(DATA_ref2020$Country_area_ano),]
+head(DATA_ref2020)
+dim(DATA_ref2020)
+colnames(DATA_ref2020)
+
+#colnames(TABLE)[1] <- "Country_area"
+#colnames(TABLE)
+#head(TABLE)
+#dim(TABLE)
+
+table(DATA_ref2020$Country_area_ano)
+table(DATA_ref2020$Year_max)
+table(DATA_ref2020$Scientific_estimates)
+table(DATA_ref2020$LSF)
+
+#head(TABLE)
+#table(TABLE$ind.sup)
+#unique(TABLE[TABLE$ind.sup == "NON",c("Country_area")])
+#unique(TABLE[TABLE$ind.sup == "OUI",c("Country_area")])
+
+####  SELECTION OF VARIABLES for the Principal Component Analysis - DATA_ref2020_ACP
+head(DATA_ref2020)
+colnames(DATA_ref2020)
+DATA_ref2020_PCA <- DATA_ref2020[,c("Year",
+                                    "CL1_ACT","CL1_1.9","CL1_10.49","CL1_50.99","CL1_100.149","CL1_p150",
+                                    "CL2_ACT","CL2_1.9","CL2_10.49","CL2_50.99","CL2_100.149","CL2_p150",
+                                    "CL3_ACT","CL3_1.9","CL3_10.49","CL3_50.99","CL3_100.149","CL3_p150",
+                                    "CL4_ACT","CL4_1.9","CL4_10.49","CL4_50.99","CL4_100.149","CL4_p150")]
+row.names(DATA_ref2020_PCA) <- DATA_ref2020$Country_area_ano
+head(DATA_ref2020_PCA)
+dim(DATA_ref2020_PCA)

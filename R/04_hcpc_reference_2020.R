@@ -1,46 +1,58 @@
 
-res.hcpc_TABLE3 = HCPC(res.pca_TABLE3,nb.clust = 7)
-res.hcpc_TABLE3$desc.var
+### hcpc DATA_ref2020 & sauvegarde
+res.hcpc_DATA_ref2020 = HCPC(res.pca_DATA_ref2020,nb.clust = 7)
+saveRDS(res.hcpc_DATA_ref2020,"./Results/DATA_ref2020_resHCPC.RDS")
 
-COORD <- res.hcpc_TABLE3$call$X
-INTER <- data.table(COORD)
+### TABLES RESULTS HCPC DATA_ref2020
+res.hcpc_DATA_ref2020_desc.var <- res.hcpc_DATA_ref2020$desc.var
+res.hcpc_DATA_ref2020_desc.var
+
+res.hcpc_DATA_ref2020_cor <- res.hcpc_DATA_ref2020$call$X
+res.hcpc_DATA_ref2020_cor <- as.data.frame(res.hcpc_DATA_ref2020_cor[,c("Dim.1","Dim.2","Dim.3","Dim.4","Dim.5","clust")])
+row.names(res.hcpc_DATA_ref2020_cor)
+res.hcpc_DATA_ref2020_cor
+
+INTER <- data.table(res.hcpc_DATA_ref2020_cor)
 table(INTER$clust)
-COORD_clust <- INTER[,.(Dim.1=mean(Dim.1,na.rm=TRUE),Dim.2=mean(Dim.2,na.rm=TRUE),Dim.3=mean(Dim.3,na.rm=TRUE),
+res.hcpc_DATA_ref2020_corclust <- INTER[,.(Dim.1=mean(Dim.1,na.rm=TRUE),Dim.2=mean(Dim.2,na.rm=TRUE),Dim.3=mean(Dim.3,na.rm=TRUE),
                         Dim.4=mean(Dim.4,na.rm=TRUE),Dim.5=mean(Dim.5,na.rm=TRUE)),(clust)]
-COORD_clust <- COORD_clust[,c("Dim.1","Dim.2","Dim.3","Dim.4","Dim.5","clust")]
-COORD_clust <- data.frame(COORD_clust)
-COORD_clust <- COORD_clust[order(COORD_clust$clust),]
-dim(COORD_clust)
-COORD_clust
-table(COORD_clust$clust)
-COORD_clust$clust <- as.character(COORD_clust$clust)
-table(COORD_clust$clust)
+res.hcpc_DATA_ref2020_corclust <- res.hcpc_DATA_ref2020_corclust[,c("Dim.1","Dim.2","Dim.3","Dim.4","Dim.5","clust")]
+res.hcpc_DATA_ref2020_corclust <- data.frame(res.hcpc_DATA_ref2020_corclust)
+res.hcpc_DATA_ref2020_corclust <- res.hcpc_DATA_ref2020_corclust[order(res.hcpc_DATA_ref2020_corclust$clust),]
+dim(res.hcpc_DATA_ref2020_corclust)
+table(res.hcpc_DATA_ref2020_corclust$clust)
+res.hcpc_DATA_ref2020_corclust$clust <- as.character(res.hcpc_DATA_ref2020_corclust$clust)
+table(res.hcpc_DATA_ref2020_corclust$clust)
+res.hcpc_DATA_ref2020_corclust <- as.data.frame(res.hcpc_DATA_ref2020_corclust[,c("Dim.1","Dim.2","Dim.3","Dim.4","Dim.5","clust")])
+row.names(res.hcpc_DATA_ref2020_corclust)<-res.hcpc_DATA_ref2020_corclust$clust
+res.hcpc_DATA_ref2020_corclust
+rm(INTER)
+cleanMem()
 
-table(COORD_clust$clust)
-colnames(COORD)
-colnames(COORD_clust)
-head(COORD)
-inter <- paste(row.names(COORD),"_","r2020",sep="")
-COORD <- as.data.frame(COORD[,c("Dim.1","Dim.2","Dim.3","Dim.4","Dim.5","clust")])
-row.names(COORD) <- inter
-head(COORD)
-COORD_clust
-inter <- COORD_clust$clust
-COORD_clust <- as.data.frame(COORD_clust[,c("Dim.1","Dim.2","Dim.3","Dim.4","Dim.5","clust")])
-row.names(COORD_clust)<-inter
-COORD_clust
+colnames(res.hcpc_DATA_ref2020_cor)
+colnames(res.hcpc_DATA_ref2020_corclust)
+res.hcpc_DATA_ref2020_corf <- rbind(res.hcpc_DATA_ref2020_cor,res.hcpc_DATA_ref2020_corclust)
+res.hcpc_DATA_ref2020_corf <- res.hcpc_DATA_ref2020_corf[order(res.hcpc_DATA_ref2020_corf$clust),]
+table(res.hcpc_DATA_ref2020_corf$clust)
+head(res.hcpc_DATA_ref2020_corf)
 
-COORDc <- rbind(COORD,COORD_clust)
-head(COORDc)
-COORDc <- COORDc[order(COORDc$clust),]
-table(COORDc$clust)
+### FIGURES RESULTS HCPC DATA_ref2020
 
-### Figures hcpc reference 2020
+png("plot.HCPC_axes12.png", width = 1200, height = 1000, res = 150)
+plot(res.hcpc_DATA_ref2020,axes=c(1,2),choice="map",draw.tree=FALSE)
+dev.off()
+img <- readPNG("plot.HCPC_axes12.png")
+grid.newpage()
+grid.raster(img)
 
-plot(res.hcpc_TABLE3,axes=c(1,2),choice="map",draw.tree=FALSE)
-plot(res.hcpc_TABLE3,axes=c(1,3),choice="map",draw.tree=FALSE)
+png("plot.HCPC_axes13.png", width = 1200, height = 1000, res = 150)
+plot(res.hcpc_DATA_ref2020,axes=c(1,3),choice="map",draw.tree=FALSE)
+dev.off()
+img <- readPNG("plot.HCPC_axes13.png")
+grid.newpage()
+grid.raster(img)
 
-fviz_dend(res.hcpc_TABLE3, 
+fviz_dend <- fviz_dend(res.hcpc_DATA_ref2020, 
           cex = 0.7,                     # Taille du text
           #palette = "jco",               # Palette de couleur ?ggpubr::ggpar
           palette = c("#000000", "#FF0000", "#00FF00", "#0000FF",
@@ -49,9 +61,9 @@ fviz_dend(res.hcpc_TABLE3,
           rect_border = c("#000000"),           # Couleur du rectangle
           labels_track_height = 500      # Augment l'espace pour le texte
 )
+fviz_dend
 
-
-fviz_cluster(res.hcpc_TABLE3,
+fviz_cluster <- fviz_cluster(res.hcpc_DATA_ref2020,
              repel = TRUE,            # Evite le chevauchement des textes
              show.clust.cent = TRUE, # Montre le centre des clusters
              #palette = "jco",         # Palette de couleurs, voir ?ggpubr::ggpar
@@ -60,14 +72,15 @@ fviz_cluster(res.hcpc_TABLE3,
              ggtheme = theme_minimal(),
              main = "Cluster map"
 )
+fviz_cluster
 
 ggpubr::show_point_shapes() 
-p <- ggpubr::ggscatter(COORDc, "Dim.1", "Dim.2", 
+p <- ggpubr::ggscatter(res.hcpc_DATA_ref2020_corf, "Dim.1", "Dim.2", 
                        color="clust", size = 5, 
                        palette = c("#000000", "#FF0000", "#00FF00", "#0000FF","#25FDE9", "#DF73FF", "#9E9E9E"), 
                        shape = "clust",
                        point = "point" %in% c("point", "text"), 
-                       label = rownames(COORDc), 
+                       label = rownames(res.hcpc_DATA_ref2020_corf), 
                        font.label = 12, repel = TRUE, 
                        ellipse = FALSE, ellipse.type = "convex", 
                        ellipse.alpha = 0.2, ellipse.level = 0.95, 
@@ -76,7 +89,7 @@ p <- ggpubr::ggscatter(COORDc, "Dim.1", "Dim.2",
                        ggtheme = theme_minimal() ) 
 p <- p + 
   geom_mark_hull(
-    data = COORD,
+    data = res.hcpc_DATA_ref2020_cor,
     aes(x = Dim.1, y = Dim.2, group = clust, fill = clust,color=clust), 
     concavity = 4,
     expand = unit(2, "mm"),
