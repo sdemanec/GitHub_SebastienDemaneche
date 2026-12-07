@@ -9,7 +9,7 @@ c("CL1_ACT","CL1_1.9","CL1_10.49","CL1_50.99","CL1_100.149","CL1_p150",
 "CL2_ACT","CL2_1.9","CL2_10.49","CL2_50.99","CL2_100.149","CL2_p150",
 "CL3_ACT","CL3_1.9","CL3_10.49","CL3_50.99","CL3_100.149","CL3_p150",
               "CL4_ACT","CL4_1.9","CL4_10.49","CL4_50.99","CL4_100.149","CL4_p150")) {
-  New_DATA_PCA[[var]][is.na(New_DATA_PCA[[var]])] <- Inter_mean_ref[var]
+  New_DATA_PCA[[var]][is.na(New_DATA_PCA[[var]])] <- Mean_ref[var]
 }
 head(New_DATA_PCA)
 head(New_DATA_PCA[is.na(New_DATA_PCA$CL1_1.9),])
@@ -92,16 +92,21 @@ res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf <- res.hcpc_DATA_ref2020_vs_r
 head(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf)
 table(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf$clust)
 
-colnames(res.predict_New_DATA_corclust)
-colnames(res.hcpc_DATA_ref2020_corclust)
-head(res.predict_New_DATA_corclust)
-head(res.hcpc_DATA_ref2020_corclust)
-res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corclust <- rbind(res.hcpc_DATA_ref2020_corclust,res.predict_New_DATA_corclust)
-head(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corclust)
-table(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corclust$clust)
-res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corclust <- res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corclust[order(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corclust$clust),]
-head(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corclust)
-table(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corclust$clust)
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor <- res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor$Country_area <- row.names(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor)
+head(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor)
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor <- 
+  res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor[
+    !(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor$Country_area %in% 
+      c("1","2","3","4","5","6","7","1new","2new","3new","4new","5new","6new","7new","Xnew")),]
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor <- 
+  res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor[,c("Dim.1","Dim.2","Dim.3","Dim.4","Dim.5","clust")]
+
+table(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor$clust)
+table(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf$clust)
+head(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor)
+head(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf)
+
 
 #### figures 
 ggpubr::show_point_shapes()
@@ -121,7 +126,7 @@ p <- ggpubr::ggscatter(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf, "Dim.
 )
 p <- p +  
   geom_mark_hull(
-    data = res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corclust,
+    data = res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor,
     aes(x = Dim.1, y = Dim.2, group = clust, fill = clust,color=clust),
     concavity = 4,
     expand = unit(2,"mm"),
@@ -135,6 +140,8 @@ p <- p +
     xlim = c(-125,100),
     ylim = c(-80,100))
 p
+
+########### 20261207
 
 COORD1 <- COORD[COORD$clust %in% c("1","1new"),]
 COORD1c <- COORDc[COORDc$clust %in% c("1","1new"),]

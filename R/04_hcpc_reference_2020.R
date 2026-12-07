@@ -9,8 +9,17 @@ res.hcpc_DATA_ref2020_desc.var
 
 res.hcpc_DATA_ref2020_cor <- res.hcpc_DATA_ref2020$call$X
 res.hcpc_DATA_ref2020_cor <- as.data.frame(res.hcpc_DATA_ref2020_cor[,c("Dim.1","Dim.2","Dim.3","Dim.4","Dim.5","clust")])
-row.names(res.hcpc_DATA_ref2020_cor)
-res.hcpc_DATA_ref2020_cor
+res.hcpc_DATA_ref2020_cor$Country_area <- row.names(res.hcpc_DATA_ref2020_cor)
+head(res.hcpc_DATA_ref2020_cor)
+
+#### LINKS between COUNTRY_AREA_ano and Clust
+head(res.hcpc_DATA_ref2020_cor)
+REF_clust_DataRef2020 <- res.hcpc_DATA_ref2020_cor[,c("Country_area","clust")]
+head(REF_clust_DataRef2020)
+REF_clust_DataRef2020 <- unique(REF_clust_DataRef2020)
+REF_clust_DataRef2020 <- as.data.frame(REF_clust_DataRef2020)
+head(REF_clust_DataRef2020)
+dim(REF_clust_DataRef2020)
 
 INTER <- data.table(res.hcpc_DATA_ref2020_cor)
 table(INTER$clust)
@@ -23,6 +32,7 @@ dim(res.hcpc_DATA_ref2020_corclust)
 table(res.hcpc_DATA_ref2020_corclust$clust)
 res.hcpc_DATA_ref2020_corclust$clust <- as.character(res.hcpc_DATA_ref2020_corclust$clust)
 table(res.hcpc_DATA_ref2020_corclust$clust)
+head(res.hcpc_DATA_ref2020_corclust)
 res.hcpc_DATA_ref2020_corclust <- as.data.frame(res.hcpc_DATA_ref2020_corclust[,c("Dim.1","Dim.2","Dim.3","Dim.4","Dim.5","clust")])
 row.names(res.hcpc_DATA_ref2020_corclust)<-res.hcpc_DATA_ref2020_corclust$clust
 res.hcpc_DATA_ref2020_corclust
@@ -31,23 +41,23 @@ cleanMem()
 
 colnames(res.hcpc_DATA_ref2020_cor)
 colnames(res.hcpc_DATA_ref2020_corclust)
+head(res.hcpc_DATA_ref2020_cor)
+head(res.hcpc_DATA_ref2020_corclust)
+res.hcpc_DATA_ref2020_cor <- as.data.frame(res.hcpc_DATA_ref2020_cor[,c("Dim.1","Dim.2","Dim.3","Dim.4","Dim.5","clust")])
+colnames(res.hcpc_DATA_ref2020_cor)
+colnames(res.hcpc_DATA_ref2020_corclust)
+head(res.hcpc_DATA_ref2020_cor)
+head(res.hcpc_DATA_ref2020_corclust)
+
 res.hcpc_DATA_ref2020_corf <- rbind(res.hcpc_DATA_ref2020_cor,res.hcpc_DATA_ref2020_corclust)
 res.hcpc_DATA_ref2020_corf <- res.hcpc_DATA_ref2020_corf[order(res.hcpc_DATA_ref2020_corf$clust),]
 table(res.hcpc_DATA_ref2020_corf$clust)
 head(res.hcpc_DATA_ref2020_corf)
 
-head(res.hcpc_DATA_ref2020_corf)
-res.hcpc_DATA_ref2020_corf$Country_area<-row.names(res.hcpc_DATA_ref2020_corf)
-res.hcpc_DATA_ref2020_corf <- res.hcpc_DATA_ref2020_corf[,c("Dim.1","Dim.2","Dim.3","Dim.4","Dim.5","clust")]
-head(res.hcpc_DATA_ref2020_corf)
-
-#### LINKS between COUNTRY_AREA_ano and Clust
-head(res.hcpc_DATA_ref2020_corf)
-REF_clust_DataRef2020 <- res.hcpc_DATA_ref2020_corf[,c("Country_area","clust")]
-head(REF_clust_DataRef2020)
-REF_clust_DataRef2020 <- unique(REF_CLUST_DataRef2020)
-head(REF_clust_DataRef2020)
-dim(REF_clust_DataRef2020)
+# head(res.hcpc_DATA_ref2020_corf)
+# res.hcpc_DATA_ref2020_corf$Country_area<-row.names(res.hcpc_DATA_ref2020_corf)
+# res.hcpc_DATA_ref2020_corf <- res.hcpc_DATA_ref2020_corf[,c("Dim.1","Dim.2","Dim.3","Dim.4","Dim.5","clust")]
+# head(res.hcpc_DATA_ref2020_corf)
 
 ### FIGURES RESULTS HCPC DATA_ref2020
 
