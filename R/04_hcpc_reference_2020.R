@@ -36,6 +36,19 @@ res.hcpc_DATA_ref2020_corf <- res.hcpc_DATA_ref2020_corf[order(res.hcpc_DATA_ref
 table(res.hcpc_DATA_ref2020_corf$clust)
 head(res.hcpc_DATA_ref2020_corf)
 
+head(res.hcpc_DATA_ref2020_corf)
+res.hcpc_DATA_ref2020_corf$Country_area<-row.names(res.hcpc_DATA_ref2020_corf)
+res.hcpc_DATA_ref2020_corf <- res.hcpc_DATA_ref2020_corf[,c("Dim.1","Dim.2","Dim.3","Dim.4","Dim.5","clust")]
+head(res.hcpc_DATA_ref2020_corf)
+
+#### LINKS between COUNTRY_AREA_ano and Clust
+head(res.hcpc_DATA_ref2020_corf)
+REF_clust_DataRef2020 <- res.hcpc_DATA_ref2020_corf[,c("Country_area","clust")]
+head(REF_clust_DataRef2020)
+REF_clust_DataRef2020 <- unique(REF_CLUST_DataRef2020)
+head(REF_clust_DataRef2020)
+dim(REF_clust_DataRef2020)
+
 ### FIGURES RESULTS HCPC DATA_ref2020
 
 png("plot.HCPC_axes12.png", width = 1200, height = 1000, res = 150)
