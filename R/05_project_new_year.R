@@ -38,9 +38,19 @@ res.predict_New_DATA_cor[res.predict_New_DATA_cor$Country_area == "C5_NAO",]$Cou
 res.predict_New_DATA_cor[res.predict_New_DATA_cor$Country_area == "C8_MBS",]$Country_area <- "C8_MBS_S1"
 table(res.predict_New_DATA_cor$Country_area)
 table(REF_clust_DataRef2020$Country_area)
+##############################################
 
 res.predict_New_DATA_cor <- merge(res.predict_New_DATA_cor,REF_clust_DataRef2020,by=c("Country_area"),all.x=TRUE)
 head(res.predict_New_DATA_cor)
+
+# Specific Data 2025 to have more link into a Cluster
+res.predict_New_DATA_cor[res.predict_New_DATA_cor$Country_area == "C10_MBS_S1",]$Country_area <- "C10_MBS"
+res.predict_New_DATA_cor[res.predict_New_DATA_cor$Country_area == "C5_NAO_S1",]$Country_area <- "C5_NAO"
+res.predict_New_DATA_cor[res.predict_New_DATA_cor$Country_area == "C8_MBS_S1",]$Country_area <- "C8_MBS"
+table(res.predict_New_DATA_cor$Country_area)
+table(REF_clust_DataRef2020$Country_area)
+##############################################
+
 res.predict_New_DATA_cor$clust <- as.character(res.predict_New_DATA_cor$clust)
 res.predict_New_DATA_cor[is.na(res.predict_New_DATA_cor$clust),]$clust <- "X"
 res.predict_New_DATA_cor$clust <- paste(as.character(res.predict_New_DATA_cor$clust),"new",sep="")
@@ -109,11 +119,31 @@ head(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf)
 
 
 #### figures 
+table(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf$clust)
+table(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor$clust)
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf$clust <- as.character(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf$clust)
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor$clust <- as.character(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor$clust)
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf <- 
+  res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf[
+    !(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf$clust %in% c("Xnew")),]
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor <- 
+  res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor[
+    !(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor$clust %in% c("Xnew")),]
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf <-
+  res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf[
+    order(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf$clust),]
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor <-
+  res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor[
+    order(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor$clust),]
+table(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf$clust)
+table(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor$clust)
+
+
 ggpubr::show_point_shapes()
 p <- ggpubr::ggscatter(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf, "Dim.1", "Dim.2",
                        color="clust", size = 5, 
-                       palette = c("#000000", "#FF0000", "#00FF00", "#0000FF","#25FDE9", "#DF73FF", "#9E9E9E", "#7E997E",
-                                   "#404040","#B22222","#228B22","#1F3A93","#168A8A","#666666", "#566B45"),
+                       palette = c("#000000","#404040","#FF0000","#B22222","#00FF00","#228B22",
+                                   "#0000FF","#1F3A93","#25FDE9","#168A8A","#DF73FF", "#9E9E9E","#666666"),
                        shape = "clust",
                        point = "point" %in% c("point", "text"), 
                        label = rownames(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf),
@@ -134,24 +164,23 @@ p <- p +
     linewidth = 0.05,
     show.legend = FALSE
   ) + 
-  scale_shape_manual(values = c(1,2,3,4,5,6,7,8,
-                                1,2,3,4,5,7,8)) +
+  scale_shape_manual(values = c(1,1,2,2,3,3,4,4,5,5,6,7,7,8,8)) +
   coord_cartesian(
     xlim = c(-125,100),
     ylim = c(-80,100))
 p
 
-########### 20261207
-
-COORD1 <- COORD[COORD$clust %in% c("1","1new"),]
-COORD1c <- COORDc[COORDc$clust %in% c("1","1new"),]
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf1 <- res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf[
+  res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf$clust %in% c("1","1new"),]
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor1 <- res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor[
+  res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor$clust %in% c("1","1new"),]
 ggpubr::show_point_shapes()
-p <- ggpubr::ggscatter(COORD1, "Dim.1", "Dim.2",
+p <- ggpubr::ggscatter(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf1, "Dim.1", "Dim.2",
                        color="clust", size = 5, 
                        palette = c("#000000","#404040"),
                        shape = "clust",
                        point = "point" %in% c("point", "text"), 
-                       label = rownames(COORD1),
+                       label = rownames(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf1),
                        font.label = 12, repel = TRUE,
                        ellipse = FALSE, ellipse.type = "convex",
                        ellipse.alpha = 0.2, ellipse.level = 0.95,
@@ -161,7 +190,7 @@ p <- ggpubr::ggscatter(COORD1, "Dim.1", "Dim.2",
 )
 p <- p +  
   geom_mark_hull(
-    data=COORD1c,
+    data=res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor1,
     aes(x = Dim.1, y = Dim.2, group = clust, fill = clust,color=clust),
     concavity = 4,
     expand = unit(2,"mm"),
@@ -175,15 +204,17 @@ p <- p +
     ylim = c(-80,100))
 p
 
-COORD2 <- COORD[COORD$clust %in% c("2","2new"),]
-COORD2c <- COORDc[COORDc$clust %in% c("2","2new"),]
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf2 <- res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf[
+  res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf$clust %in% c("2","2new"),]
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor2 <- res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor[
+  res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor$clust %in% c("2","2new"),]
 ggpubr::show_point_shapes()
-p <- ggpubr::ggscatter(COORD2, "Dim.1", "Dim.2",
+p <- ggpubr::ggscatter(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf2, "Dim.1", "Dim.2",
                        color="clust", size = 5, 
                        palette = c("#FF0000","#B22222"),
                        shape = "clust",
                        point = "point" %in% c("point", "text"), 
-                       label = rownames(COORD2),
+                       label = rownames(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf2),
                        font.label = 12, repel = TRUE,
                        ellipse = FALSE, ellipse.type = "convex",
                        ellipse.alpha = 0.2, ellipse.level = 0.95,
@@ -193,7 +224,7 @@ p <- ggpubr::ggscatter(COORD2, "Dim.1", "Dim.2",
 )
 p <- p +  
   geom_mark_hull(
-    data=COORD2c,
+    data=res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor2,
     aes(x = Dim.1, y = Dim.2, group = clust, fill = clust, color=clust),
     concavity = 4,
     expand = unit(2,"mm"),
@@ -206,17 +237,18 @@ p <- p +
     xlim = c(-125,0),
     ylim = c(-80,100))
 p
-#33CC33
 
-COORD3 <- COORD[COORD$clust %in% c("3","3new"),]
-COORD3c <- COORDc[COORDc$clust %in% c("3","3new"),]
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf3 <- res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf[
+  res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf$clust %in% c("3","3new"),]
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor3 <- res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor[
+  res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor$clust %in% c("3","3new"),]
 ggpubr::show_point_shapes()
-p <- ggpubr::ggscatter(COORD3, "Dim.1", "Dim.2",
+p <- ggpubr::ggscatter(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf3, "Dim.1", "Dim.2",
                        color="clust", size = 5, 
                        palette = c("#00FF00","#228B22"),
                        shape = "clust",
                        point = "point" %in% c("point", "text"), 
-                       label = rownames(COORD3),
+                       label = rownames(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf3),
                        font.label = 12, repel = TRUE,
                        ellipse = FALSE, ellipse.type = "convex",
                        ellipse.alpha = 0.2, ellipse.level = 0.95,
@@ -226,7 +258,7 @@ p <- ggpubr::ggscatter(COORD3, "Dim.1", "Dim.2",
 )
 p <- p +  
   geom_mark_hull(
-    data=COORD3c,
+    data=res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor3,
     aes(x = Dim.1, y = Dim.2, group = clust, fill = clust,color=clust),
     concavity = 4,
     expand = unit(2,"mm"),
@@ -240,15 +272,17 @@ p <- p +
     ylim = c(-40,60))
 p
 
-COORD4 <- COORD[COORD$clust %in% c("4","4new"),]
-COORD4c <- COORDc[COORDc$clust %in% c("4","4new"),]
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf4 <- res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf[
+  res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf$clust %in% c("4","4new"),]
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor4 <- res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor[
+  res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor$clust %in% c("4","4new"),]
 ggpubr::show_point_shapes()
-p <- ggpubr::ggscatter(COORD4, "Dim.1", "Dim.2",
+p <- ggpubr::ggscatter(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf4, "Dim.1", "Dim.2",
                        color="clust", size = 5, 
                        palette = c("#0000FF","#1F3A93"),
                        shape = "clust",
                        point = "point" %in% c("point", "text"), 
-                       label = rownames(COORD4),
+                       label = rownames(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf4),
                        font.label = 12, repel = TRUE,
                        ellipse = FALSE, ellipse.type = "convex",
                        ellipse.alpha = 0.2, ellipse.level = 0.95,
@@ -258,7 +292,7 @@ p <- ggpubr::ggscatter(COORD4, "Dim.1", "Dim.2",
 )
 p <- p +  
   geom_mark_hull(
-    data=COORD4c,
+    data=res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor4,
     aes(x = Dim.1, y = Dim.2, group = clust, fill = clust,color=clust),
     concavity = 4,
     expand = unit(2,"mm"),
@@ -272,16 +306,17 @@ p <- p +
     ylim = c(-80,100))
 p
 
-
-COORD5 <- COORD[COORD$clust %in% c("5","5new"),]
-COORD5c <- COORDc[COORDc$clust %in% c("5","5new"),]
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf5 <- res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf[
+  res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf$clust %in% c("5","5new"),]
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor5 <- res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor[
+  res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor$clust %in% c("5","5new"),]
 ggpubr::show_point_shapes()
-p <- ggpubr::ggscatter(COORD5, "Dim.1", "Dim.2",
+p <- ggpubr::ggscatter(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf5, "Dim.1", "Dim.2",
                        color="clust", size = 5, 
                        palette = c("#25FDE9","#168A8A"),
                        shape = "clust",
                        point = "point" %in% c("point", "text"), 
-                       label = rownames(COORD5),
+                       label = rownames(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf5),
                        font.label = 12, repel = TRUE,
                        ellipse = FALSE, ellipse.type = "convex",
                        ellipse.alpha = 0.2, ellipse.level = 0.95,
@@ -291,7 +326,7 @@ p <- ggpubr::ggscatter(COORD5, "Dim.1", "Dim.2",
 )
 p <- p +  
   geom_mark_hull(
-    data=COORD5c,
+    data=res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor5,
     aes(x = Dim.1, y = Dim.2, group = clust, fill = clust,color=clust),
     concavity = 4,
     expand = unit(2,"mm"),
@@ -305,15 +340,17 @@ p <- p +
     ylim = c(0,100))
 p
 
-COORD6 <- COORD[COORD$clust %in% c("6","6new"),]
-COORD6c <- COORDc[COORDc$clust %in% c("6","6new"),]
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf6 <- res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf[
+  res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf$clust %in% c("6","6new"),]
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor6 <- res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor[
+  res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor$clust %in% c("6","6new"),]
 ggpubr::show_point_shapes()
-p <- ggpubr::ggscatter(COORD6, "Dim.1", "Dim.2",
+p <- ggpubr::ggscatter(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf6, "Dim.1", "Dim.2",
                        color="clust", size = 5, 
                        palette = c("#DF73FF","#DF73FF"),
                        shape = "clust",
                        point = "point" %in% c("point", "text"), 
-                       label = rownames(COORD6),
+                       label = rownames(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf6),
                        font.label = 12, repel = TRUE,
                        ellipse = FALSE, ellipse.type = "convex",
                        ellipse.alpha = 0.2, ellipse.level = 0.95,
@@ -323,7 +360,7 @@ p <- ggpubr::ggscatter(COORD6, "Dim.1", "Dim.2",
 )
 p <- p +  
   geom_mark_hull(
-    data = COORD6c,
+    data = res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor6,
     aes(x = Dim.1, y = Dim.2, group = clust, fill = clust,color=clust),
     concavity = 4,
     expand = unit(2,"mm"),
@@ -337,15 +374,17 @@ p <- p +
     ylim = c(-80,100))
 p
 
-COORD7 <- COORD[COORD$clust %in% c("7","7new"),]
-COORD7c <- COORDc[COORDc$clust %in% c("7","7new"),]
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf7 <- res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf[
+  res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf$clust %in% c("7","7new"),]
+res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor7 <- res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor[
+  res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor$clust %in% c("7","7new"),]
 ggpubr::show_point_shapes()
-p <- ggpubr::ggscatter(COORD7, "Dim.1", "Dim.2",
+p <- ggpubr::ggscatter(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf7, "Dim.1", "Dim.2",
                        color="clust", size = 5, 
                        palette = c("#9E9E9E","#666666"),
                        shape = "clust",
                        point = "point" %in% c("point", "text"), 
-                       label = rownames(COORD7),
+                       label = rownames(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf7),
                        font.label = 12, repel = TRUE,
                        ellipse = FALSE, ellipse.type = "convex",
                        ellipse.alpha = 0.2, ellipse.level = 0.95,
@@ -355,7 +394,7 @@ p <- ggpubr::ggscatter(COORD7, "Dim.1", "Dim.2",
 )
 p <- p +  
   geom_mark_hull(
-    data = COORD7c,
+    data = res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor7,
     aes(x = Dim.1, y = Dim.2, group = clust, fill = clust,color=clust),
     concavity = 4,
     expand = unit(2,"mm"),
@@ -368,71 +407,3 @@ p <- p +
     xlim = c(0,100),
     ylim = c(-40,60))
 p
-
-
-COORD73 <- COORD[COORD$clust %in% c("7-3","7-3new"),]
-COORD73c <- COORDc[COORDc$clust %in% c("7-3","7-3new"),]
-ggpubr::show_point_shapes()
-p <- ggpubr::ggscatter(COORD73, "Dim.1", "Dim.2",
-                       color="clust", size = 5, 
-                       palette = c("#7E997E","#566B45"),
-                       shape = "clust",
-                       point = "point" %in% c("point", "text"), 
-                       label = rownames(COORD73),
-                       font.label = 12, repel = TRUE,
-                       ellipse = FALSE, ellipse.type = "convex",
-                       ellipse.alpha = 0.2, ellipse.level = 0.95,
-                       mean.point=FALSE,
-                       main = "Clusters 7&3 map", xlab = "Dim1 (36.2%)", ylab = "Dim2 (15.5%)",
-                       ggtheme = theme_minimal()
-)
-p <- p +  
-  geom_mark_hull(
-    data = COORD73c,
-    aes(x = Dim.1, y = Dim.2, group = clust, fill = clust,color=clust),
-    concavity = 4,
-    expand = unit(2,"mm"),
-    alpha = 0.15,
-    linewidth = 0.05,
-    show.legend=FALSE
-  ) + 
-  scale_shape_manual(values = c(8,8)) +
-  coord_cartesian(
-    xlim = c(-125,100),
-    ylim = c(-60,80))
-p
-
-COORD37 <- COORD[COORD$clust %in% c("3","3new","7","7new"),]
-COORD37c <- COORDc[COORDc$clust %in% c("3","3new","7","7new"),]
-ggpubr::show_point_shapes()
-p <- ggpubr::ggscatter(COORD37, "Dim.1", "Dim.2",
-                       color="clust", size = 5, 
-                       palette = c("#00FF00","#9E9E9E","#228B22","#666666"),
-                       shape = "clust",
-                       point = "point" %in% c("point", "text"), 
-                       label = rownames(COORD37),
-                       font.label = 12, repel = TRUE,
-                       ellipse = FALSE, ellipse.type = "convex",
-                       ellipse.alpha = 0.2, ellipse.level = 0.95,
-                       mean.point=FALSE,
-                       main = "Clusters 3&7 map", xlab = "Dim1 (36.2%)", ylab = "Dim2 (15.5%)",
-                       ggtheme = theme_minimal()
-)
-p <- p +  
-  geom_mark_hull(
-    data=COORD37c,
-    aes(x = Dim.1, y = Dim.2, group = clust, fill = clust,color=clust),
-    concavity = 4,
-    expand = unit(2,"mm"),
-    alpha = 0.15,
-    linewidth = 0.05,
-    show.legend=FALSE
-  ) + 
-  scale_shape_manual(values = c(3,7,3,7))+
-  coord_cartesian(
-    xlim = c(-75,100),
-    ylim = c(-40,60))
-p
-
-
-
