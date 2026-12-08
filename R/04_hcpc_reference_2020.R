@@ -1,4 +1,5 @@
 
+
 ### hcpc DATA_ref2020 & sauvegarde
 res.hcpc_DATA_ref2020 = HCPC(res.pca_DATA_ref2020,nb.clust = 7)
 saveRDS(res.hcpc_DATA_ref2020,"./Results/DATA_ref2020_resHCPC.RDS")
