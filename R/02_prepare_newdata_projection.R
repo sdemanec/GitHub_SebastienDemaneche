@@ -1,5 +1,4 @@
 
-
 ##### Read Data to project on the PCA ref2020
 path_file = paste ("./Data/New_Data/Perc_of_vessels_complet_2025.csv",sep="")
 path_file
@@ -28,21 +27,10 @@ head(New_DATA)
 dim(New_DATA)
 colnames(New_DATA)
 
-#colnames(TABLE2)
-#colnames(TABLE2)[1] <- "Country_area"
-#colnames(TABLE2)
-
 table(New_DATA$Country_area_ano)
 table(New_DATA$Year_max)
 table(New_DATA$Scientific_estimates)
 table(New_DATA$LSF)
-
-#TABLE2$ind.sup <- "OUI"
-#dim(TABLE2)
-#TABLE2 <- TABLE2[order(TABLE2$ind.sup,TABLE2$Country_area),]
-#table(TABLE2$ind.sup)
-#unique(TABLE2[TABLE2$ind.sup == "NON",c("Country_area")])
-#unique(TABLE2[TABLE2$ind.sup == "OUI",c("Country_area")])
 
 ####  SELECTION OF VARIABLES for the Principal Component Analysis - New_DATA
 head(New_DATA)

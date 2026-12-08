@@ -1,5 +1,4 @@
 
-
 ### hcpc DATA_ref2020 & sauvegarde
 res.hcpc_DATA_ref2020 = HCPC(res.pca_DATA_ref2020,nb.clust = 7)
 saveRDS(res.hcpc_DATA_ref2020,"./Results/DATA_ref2020_resHCPC.RDS")
@@ -55,13 +54,7 @@ res.hcpc_DATA_ref2020_corf <- res.hcpc_DATA_ref2020_corf[order(res.hcpc_DATA_ref
 table(res.hcpc_DATA_ref2020_corf$clust)
 head(res.hcpc_DATA_ref2020_corf)
 
-# head(res.hcpc_DATA_ref2020_corf)
-# res.hcpc_DATA_ref2020_corf$Country_area<-row.names(res.hcpc_DATA_ref2020_corf)
-# res.hcpc_DATA_ref2020_corf <- res.hcpc_DATA_ref2020_corf[,c("Dim.1","Dim.2","Dim.3","Dim.4","Dim.5","clust")]
-# head(res.hcpc_DATA_ref2020_corf)
-
 ### FIGURES RESULTS HCPC DATA_ref2020
-
 png("plot.HCPC_axes12.png", width = 1200, height = 1000, res = 150)
 plot(res.hcpc_DATA_ref2020,axes=c(1,2),choice="map",draw.tree=FALSE)
 dev.off()

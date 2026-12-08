@@ -1,5 +1,4 @@
 
-
 #### Read Data reference 2020
 path_file = paste ("./Data/Data_ref2020/Perc_of_vessels_complet_basisData2020.csv",sep="")
 path_file
@@ -28,20 +27,10 @@ head(DATA_ref2020)
 dim(DATA_ref2020)
 colnames(DATA_ref2020)
 
-#colnames(TABLE)[1] <- "Country_area"
-#colnames(TABLE)
-#head(TABLE)
-#dim(TABLE)
-
 table(DATA_ref2020$Country_area_ano)
 table(DATA_ref2020$Year_max)
 table(DATA_ref2020$Scientific_estimates)
 table(DATA_ref2020$LSF)
-
-#head(TABLE)
-#table(TABLE$ind.sup)
-#unique(TABLE[TABLE$ind.sup == "NON",c("Country_area")])
-#unique(TABLE[TABLE$ind.sup == "OUI",c("Country_area")])
 
 ####  SELECTION OF VARIABLES for the Principal Component Analysis - DATA_ref2020_ACP
 head(DATA_ref2020)

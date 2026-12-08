@@ -1,5 +1,4 @@
 
-
 #### Missing value imputation
 head(New_DATA_PCA)
 head(New_DATA_PCA[is.na(New_DATA_PCA$CL1_1.9),]) 
@@ -56,14 +55,6 @@ res.predict_New_DATA_cor$clust <- as.character(res.predict_New_DATA_cor$clust)
 res.predict_New_DATA_cor[is.na(res.predict_New_DATA_cor$clust),]$clust <- "X"
 res.predict_New_DATA_cor$clust <- paste(as.character(res.predict_New_DATA_cor$clust),"new",sep="")
 table(res.predict_New_DATA_cor$clust)
-# COORD_indsup[COORD_indsup$clust == "1",]$clust <- "1new"
-# COORD_indsup[COORD_indsup$clust == "2",]$clust <- "2new"
-# COORD_indsup[COORD_indsup$clust == "3",]$clust <- "3new"
-# COORD_indsup[COORD_indsup$clust == "4",]$clust <- "4new"
-# COORD_indsup[COORD_indsup$clust == "5",]$clust <- "5new"
-# COORD_indsup[COORD_indsup$clust == "7",]$clust <- "7new"
-# COORD_indsup[COORD_indsup$clust == "7-3",]$clust <- "7-3new"
-# COORD_indsup <- COORD_indsup[COORD_indsup$clust != "X",]
 head(res.predict_New_DATA_cor)
 table(res.predict_New_DATA_cor$clust)
 row.names(res.predict_New_DATA_cor) <- paste(res.predict_New_DATA_cor$Country_area,"new",sep="")
@@ -117,7 +108,6 @@ table(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor$clust)
 table(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf$clust)
 head(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor)
 head(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf)
-
 
 #### figures 
 table(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf$clust)
