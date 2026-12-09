@@ -2,8 +2,8 @@
 # ============================================================
 # PROJECT : DATA INCOMPLETENESS RISK ANALYSIS
 # AUTHOR  : Sebastien Demaneche
-# PURPOSE : Reference PCA 2020 and projection of a new year
-# VERSION : 2.0.0
+# PURPOSE : Reference PCA 2020 and projection of a new year on the 2020reference
+# VERSION : 2.0.0 - 20261209
 # ============================================================
 
 # -------------------------------------------------------------------
@@ -30,16 +30,17 @@ DIR_R <- "R"
 DIR_DATA <- "Data"
 
 DIR_DATA_REFERENCE <- file.path(
-  DIR_DATA, "reference_2020"
+  DIR_DATA, "Data_ref2020"
 )
 
 DIR_DATA_NEW <- file.path(
-  DIR_DATA, "new_data"
+  DIR_DATA, "New_Data"
 )
 
 DIR_DATA_COUNTRIES <- file.path(
-  DIR_DATA, "reference_countries"
+  DIR_DATA, "Ref_Countriesanonymised"
 )
+
 
 DIR_OUTPUTS <- "outputs"
 
@@ -51,17 +52,17 @@ DIR_TABLES <- file.path(
   DIR_OUTPUTS, "tables"
 )
 
-DIR_RESULTS <- "results"
+DIR_RESULTS <- "Results"
 
 DIR_RESULTS_REFERENCE <- file.path(
-  DIR_RESULTS, "reference_2020"
+  DIR_RESULTS, "ref2020_PCA_HCPC"
 )
 
 DIR_RESULTS_PROJECTION <- file.path(
-  DIR_RESULTS, "projections"
+  DIR_RESULTS, "new_data_predict"
 )
 
-DIR_REPORTS <- "reports"
+DIR_REPORTS <- "Reports"
 
 # -------------------------------------------------------------------
 # 3. INPUT FILES
@@ -112,20 +113,28 @@ FILE_CLUSTER_REFERENCE <- file.path(
 
 PCA_VARIABLES <- c(
   "Year",
-  "CL1_ACT", "CL1_1.9", "CL1_10.49",
-  "CL1_50.99", "CL1_100.149", "CL1_p150",
+  "CL1_ACT", "CL1_1-9", "CL1_10-49",
+  "CL1_50-99", "CL1_100-149", "CL1_p150",
   
-  "CL2_ACT", "CL2_1.9", "CL2_10.49",
-  "CL2_50.99", "CL2_100.149", "CL2_p150",
+  "CL2_ACT", "CL2_1-9", "CL2_10-49",
+  "CL2_50-99", "CL2_100-149", "CL2_p150",
   
-  "CL3_ACT", "CL3_1.9", "CL3_10.49",
-  "CL3_50.99", "CL3_100.149", "CL3_p150",
+  "CL3_ACT", "CL3_1-9", "CL3_10-49",
+  "CL3_50-99", "CL3_100-149", "CL3_p150",
   
-  "CL4_ACT", "CL4_1.9", "CL4_10.49",
-  "CL4_50.99", "CL4_100.149", "CL4_p150"
+  "CL4_ACT", "CL4_1-9", "CL4_10-49",
+  "CL4_50-99", "CL4_100-149", "CL4_p150"
 )
 
-QUALITATIVE_VARIABLES <- 1
+metadata_variables <- c(
+  "Country_area_ano",
+  "Year",
+  "Year_max",
+  "Scientific_estimates",
+  "LSF"
+)
+
+QUALITATIVE_VARIABLES <- "Year"
 
 # -------------------------------------------------------------------
 # 6. PACKAGES
@@ -174,12 +183,7 @@ options(
   stringsAsFactors = FALSE
 )
 
-# ################################################################################################################
-# # Auteur: Sebastien Demaneche
-# # MULTIVARITA DATA INCOMPLETENESS RISK ANALYSIS
-# # REFERENCE DATA 2020 - NEW DATA projected on the 2020reference
-# # Version 20261208
-# ################################################################################################################
+# 
 # 
 # 
 # library (lubridate)

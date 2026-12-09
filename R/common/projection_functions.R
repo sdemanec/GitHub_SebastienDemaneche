@@ -1,7 +1,7 @@
 
 
 #####################################################################
-# PROJECTION FUNCTIONS
+# NEW DATA PROJECTION FUNCTIONS
 #####################################################################
 
 # Imputation par moyenne des données de projection
@@ -89,12 +89,12 @@ project_new_data <- function(
 
 # Attribution des clusters de référence
 assign_reference_clusters <- function(
-    projected_coordinates,
+    projected_countries,
     reference_clusters,
     country_mapping = NULL) {
   
   projected <- as.data.frame(
-    projected_coordinates
+    projected_countries
   )
   
   projected$Country_area <- rownames(projected)

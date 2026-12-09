@@ -2,7 +2,7 @@
 
 #####################################################################
 # COMMON FUNCTIONS
-# Project: Multivariate Data Incompleteness Risk Analysis
+# Project: DATA INCOMPLETENESS RISK ANALYSIS
 #####################################################################
 
 # -------------------------------------------------------------------
@@ -117,7 +117,7 @@ check_packages <- function(
 # 4. DATA IMPORT
 # -------------------------------------------------------------------
 
-read_project_csv <- function(file) {
+read_csv <- function(file) {
   
   if (!file.exists(file)) {
     stop("Input file not found: ", file)
@@ -138,7 +138,7 @@ read_project_csv <- function(file) {
 # 5. DATA EXPORT
 # -------------------------------------------------------------------
 
-save_project_table <- function(data, filename) {
+save_table <- function(data, filename) {
   
   dir.create(
     dirname(filename),
@@ -160,7 +160,7 @@ save_project_table <- function(data, filename) {
 # 6. OBJECT EXPORT
 # -------------------------------------------------------------------
 
-save_project_object <- function(object, filename) {
+save_object <- function(object, filename) {
   
   dir.create(
     dirname(filename),
@@ -174,45 +174,5 @@ save_project_object <- function(object, filename) {
   
 }
 
-
----------------------------------------------------------------
-#### Imputation by annual mean - impute_by_column_mean
-  impute_by_column_mean <- function(data, variables) {
-    
-    data_imputed <- data
-    
-    # Calculate means using the current dataset only
-    means <- colMeans(
-      data_imputed[, variables, drop = FALSE],
-      na.rm = TRUE
-    )
-    
-    # Identify columns without any available value
-    invalid_columns <- names(means)[!is.finite(means)]
-    
-    if (length(invalid_columns) > 0) {
-      stop(
-        "Imputation impossible: no valid values for ",
-        paste(invalid_columns, collapse = ", ")
-      )
-    }
-    
-    # Replace missing values by the corresponding mean
-    for (variable in variables) {
-      
-      missing <- is.na(data_imputed[[variable]])
-      
-      data_imputed[[variable]][missing] <-
-        means[[variable]]
-    }
-    
-    # Return data and imputation information
-    list(
-      data = data_imputed,
-      means = means,
-      n_missing_before = sum(is.na(data)),
-      n_missing_after = sum(is.na(data))
-    )
-  }
 ------------------------------------------------------------------------
     
