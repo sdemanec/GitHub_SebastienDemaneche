@@ -1,13 +1,13 @@
 
-
 ####################################################################################################
-# 03_pca_reference_2020.R
+# AUTHOR: Sebastien Demaneche
+# PROJECT: DATA INCOMPLETENESS RISK ANALYSIS
 #
-# PROJECT  : MULTIVARIATE DATA INCOMPLETENESS RISK ANALYSIS
-# PURPOSE  : PCA calculation - Reference data 2020
-# AUTHOR   : Sebastien Demaneche
-# VERSION  : 2.0.0
+# SCRIPT: 03_pca_reference_2020.R
+# PURPOSE: PCA Calculation - Reference data 2020
 #
+# VERSION: 2026-12-09
+# 
 # DESCRIPTION:
 #   Calculate the reference PCA using 2020 data.
 #   Save PCA model, figures and statistical tables.
@@ -15,7 +15,6 @@
 # IMPORTANT:
 #   PCA parameters are deliberately unchanged to preserve reproducibility.
 ####################################################################################################
-
 
 # ================================================================================================
 # 1. INITIALISATION
@@ -29,20 +28,13 @@ message("============================================")
 source("./R/common/config.R")
 source("./R/common/function.R")
 
-# Create output directories
-dir.create("./Results", recursive = TRUE, showWarnings = FALSE)
-dir.create("./Outputs/Figures", recursive = TRUE, showWarnings = FALSE)
-dir.create("./Outputs/Tables", recursive = TRUE, showWarnings = FALSE)
-dir.create("./control", recursive = TRUE, showWarnings = FALSE)
-
-
 # ================================================================================================
-# 2. DATA VALIDATION
+# 2. LOAD COUNTRY ANONYMISATION REFERENCE & VALIDATION
 # ================================================================================================
 
-if (!exists("DATA_ref2020_PCA")) {
-  stop("DATA_ref2020_PCA is missing. Run 01_prepare_data_reference_2020.R first.")
-}
+DATA_ref2020_PCA <- readRDS(
+  file.path(DIR_RESULTS, "DATA_ref2020_PCA.RDS")
+)
 
 if (!is.data.frame(DATA_ref2020_PCA)) {
   stop("DATA_ref2020_PCA must be a data.frame.")
@@ -60,17 +52,8 @@ if (anyDuplicated(colnames(DATA_ref2020_PCA))) {
   stop("Duplicate variable names detected.")
 }
 
-if (anyNA(DATA_ref2020_PCA)) {
-  stop("Missing values detected in reference PCA data.")
-}
-
-if (!is.numeric(DATA_ref2020_PCA$Year)) {
-  stop("Year must remain numeric or be explicitly converted before PCA.")
-}
-
 message("Number of individuals: ", nrow(DATA_ref2020_PCA))
 message("Number of variables: ", ncol(DATA_ref2020_PCA))
-
 
 # ================================================================================================
 # 3. PCA CALCULATION

@@ -44,11 +44,7 @@ anonymise_countries <- function(
 prepare_country_data <- function(data) {
   
   required_columns <- c(
-    "Country_area_ano",
-    "Year",
-    "Year_max",
-    "Scientific_estimates",
-    "LSF",
+    metadata_variables,
     PCA_VARIABLES[-1]
   )
   
@@ -76,7 +72,7 @@ prepare_country_data <- function(data) {
     drop = FALSE
   ]
   
-  rownames(data) <- NULL
+  rownames(data) <- data$Country_area_ano
   
   data
 }
