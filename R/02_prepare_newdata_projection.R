@@ -65,30 +65,15 @@ print(head(New_DATA))
 # 6. SELECT AND ORDER VARIABLES
 # ================================================================================================
 
-New_DATA <- New_DATA[
-  ,
-  c(metadata_variables, PCA_VARIABLES[-1]),
-  drop = FALSE
-]
-
-New_DATA <- New_DATA[
-  order(New_DATA$Country_area_ano),
-]
-
-rownames(New_DATA) <- New_DATA$Country_area_ano
+New_DATA <- prepare_country_data(New_DATA)
+print(head(DATA_ref2020))
 print(head(New_DATA))
 
 # ================================================================================================
 # 7. PREPARE PCA DATASET
 # ================================================================================================
 
-New_DATA_PCA <- New_DATA[
-  ,
-  PCA_VARIABLES,
-  drop = FALSE
-]
-
-rownames(New_DATA_PCA) <- New_DATA$Country_area_ano
+New_DATA_PCA <- prepare_pca_data(New_DATA)
 print(head(New_DATA_PCA))
 
 # ================================================================================================
