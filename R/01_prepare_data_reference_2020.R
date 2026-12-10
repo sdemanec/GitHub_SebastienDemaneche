@@ -39,10 +39,7 @@ message("2020Reference Dataset Dimensions: ", paste(dim(DATA_ref2020), collapse 
 # ================================================================================================
 
 check_required_columns (DATA_ref2020,c("Country_area",
-                                       "Year",
-                                       "Year_max",
-                                       "Scientific_estimates",
-                                       "LSF",
+                                       metadata_variables[-1],
                                        PCA_VARIABLES[-1]),
                         data_name = "Reference Data 2020")
 
@@ -87,27 +84,17 @@ check_pca_data (DATA_ref2020_PCA)
 # 9. SAVE PREPARED DATA
 # ================================================================================================
 
-saveRDS(
-  DATA_ref2020,
-  file.path(DIR_RESULTS, "DATA_ref2020_prepared.RDS")
-)
+save_rds(DATA_ref2020,
+         file.path(DIR_RESULTS, "DATA_ref2020_prepared.RDS"))
 
-saveRDS(
-  DATA_ref2020_PCA,
-  file.path(DIR_RESULTS, "DATA_ref2020_PCA.RDS")
-)
+save_rds(DATA_ref2020_PCA,
+         file.path(DIR_RESULTS, "DATA_ref2020_PCA.RDS"))
 
-write.csv(
-  DATA_ref2020,
-  file.path(DIR_TABLES, "DATA_ref2020_prepared.csv"),
-  row.names = FALSE
-)
+save_csv(DATA_ref2020,
+         file.path(DIR_TABLES, "DATA_ref2020_prepared.csv"))
 
-write.csv(
-  DATA_ref2020_PCA,
-  file.path(DIR_TABLES, "DATA_ref2020_PCA.csv"),
-  row.names = TRUE
-)
+save_csv(DATA_ref2020_PCA,
+         file.path(DIR_TABLES, "DATA_ref2020_PCA.csv"),row.names = TRUE)
 
 # ================================================================================================
 # 10. FINALIZATION

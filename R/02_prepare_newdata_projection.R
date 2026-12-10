@@ -39,10 +39,7 @@ message("New dataset dimensions: ", paste(dim(New_DATA), collapse = " x "))
 # ================================================================================================
 
 check_required_columns (New_DATA,c("Country_area",
-                                       "Year",
-                                       "Year_max",
-                                       "Scientific_estimates",
-                                       "LSF",
+                                       metadata_variables[-1],
                                        PCA_VARIABLES[-1]),
                         data_name = "New Data")
 
@@ -66,7 +63,6 @@ print(head(New_DATA))
 # ================================================================================================
 
 New_DATA <- prepare_country_data(New_DATA)
-print(head(DATA_ref2020))
 print(head(New_DATA))
 
 # ================================================================================================
@@ -121,27 +117,17 @@ for (var in PCA_VARIABLES) {
 # 9. SAVE PREPARED DATA
 # ================================================================================================
 
-saveRDS(
-  New_DATA,
-  file.path(DIR_RESULTS, "New_DATA_prepared.RDS")
-)
+save_rds(New_DATA,
+         file.path(DIR_RESULTS, "New_DATA_prepared.RDS"))
 
-saveRDS(
-  New_DATA_PCA,
-  file.path(DIR_RESULTS, "New_DATA_PCA.RDS")
-)
+save_rds(New_DATA_PCA,
+         file.path(DIR_RESULTS, "New_DATA_PCA.RDS"))
 
-write.csv(
-  New_DATA,
-  file.path(DIR_TABLES, "New_DATA_prepared.csv"),
-  row.names = FALSE
-)
+save_csv(New_DATA,
+         file.path(DIR_TABLES, "New_DATA_prepared.csv"))
 
-write.csv(
-  New_DATA_PCA,
-  file.path(DIR_TABLES, "New_DATA_PCA.csv"),
-  row.names = TRUE
-)
+save_csv(New_DATA_PCA,
+         file.path(DIR_TABLES, "New_DATA_PCA.csv"),row.names = TRUE)
 
 # ================================================================================================
 # 11. FINALIZATION

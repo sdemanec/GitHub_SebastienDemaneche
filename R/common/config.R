@@ -84,31 +84,7 @@ FILE_PROJECTION <- file.path(
 )
 
 # -------------------------------------------------------------------
-# 4. OUTPUT FILES
-# -------------------------------------------------------------------
-
-FILE_PCA_REFERENCE <- file.path(
-  DIR_RESULTS_REFERENCE,
-  "DATA_ref2020_resPCA.RDS"
-)
-
-FILE_HCPC_REFERENCE <- file.path(
-  DIR_RESULTS_REFERENCE,
-  "DATA_ref2020_resHCPC.RDS"
-)
-
-FILE_PROJECTION <- file.path(
-  DIR_RESULTS_PROJECTION,
-  "New_DATA_respredict.RDS"
-)
-
-FILE_CLUSTER_REFERENCE <- file.path(
-  DIR_RESULTS_REFERENCE,
-  "REF_clust_DataRef2020.RDS"
-)
-
-# -------------------------------------------------------------------
-# 5. PCA VARIABLES
+# 4. VARIABLES
 # -------------------------------------------------------------------
 
 PCA_VARIABLES <- c(
@@ -137,7 +113,7 @@ metadata_variables <- c(
 QUALITATIVE_VARIABLES <- "Year"
 
 # -------------------------------------------------------------------
-# 6. PACKAGES
+# 5. PACKAGES
 # -------------------------------------------------------------------
 
 REQUIRED_PACKAGES <- c(
@@ -153,14 +129,14 @@ REQUIRED_PACKAGES <- c(
 )
 
 # -------------------------------------------------------------------
-# 7. IMPORT PARAMETERS
+# 6. IMPORT PARAMETERS
 # -------------------------------------------------------------------
 
 CSV_SEPARATOR <- ";"
 CSV_DECIMAL <- "."
 
 # -------------------------------------------------------------------
-# 8. GRAPH PARAMETERS
+# 7. GRAPH PARAMETERS
 # -------------------------------------------------------------------
 
 PCA_PALETTE <- c(
@@ -174,7 +150,7 @@ PCA_PALETTE <- c(
 )
 
 # -------------------------------------------------------------------
-# 9. REPRODUCIBILITY
+# 8. REPRODUCIBILITY
 # -------------------------------------------------------------------
 
 RANDOM_SEED <- 123
@@ -182,16 +158,3 @@ RANDOM_SEED <- 123
 options(
   stringsAsFactors = FALSE
 )
-
-# 
-# 
-# 
-# library (lubridate)
-# library(data.table)
-# 
-# library(FactoMineR)
-# library(factoextra)
-# library(ggforce)
-# 
-# library(png)
-# library(grid)

@@ -5,6 +5,8 @@
 # Auteur : Sebastien Demaneche
 #####################################################################
 
+check_and_load_packages()
+
 # 1. Initialisation du projet
 rm(list = ls())
 source("R/common/config.R")

@@ -1,5 +1,4 @@
 
-
 #####################################################################
 # COMMON FUNCTIONS
 # Project: DATA INCOMPLETENESS RISK ANALYSIS
@@ -78,11 +77,13 @@ create_project_directories <- function() {
 # 3. PACKAGE MANAGEMENT
 # -------------------------------------------------------------------
 
-check_packages <- function(
+
+check_and_load_packages <- function(
     packages = REQUIRED_PACKAGES,
     install_missing = FALSE
 ) {
   
+  # 1. Identify missing packages
   missing_packages <- packages[
     !vapply(
       packages,
@@ -92,6 +93,7 @@ check_packages <- function(
     )
   ]
   
+  # 2. Install missing packages if requested
   if (length(missing_packages) > 0) {
     
     message(
@@ -100,18 +102,33 @@ check_packages <- function(
     )
     
     if (install_missing) {
+      
       install.packages(missing_packages)
+      
     } else {
+      
       stop(
         "Please install the missing packages before continuing."
       )
+      
     }
-    
   }
+  
+  # 3. Load all packages
+  invisible(
+    lapply(
+      packages,
+      library,
+      character.only = TRUE
+    )
+  )
+  
+  message("All required packages are installed and loaded.")
   
   invisible(TRUE)
   
 }
+
 
 # -------------------------------------------------------------------
 # 4. DATA IMPORT
@@ -135,10 +152,10 @@ read_csv <- function(file) {
 }
 
 # -------------------------------------------------------------------
-# 5. DATA EXPORT
+# 5. SAVE DATA CSV
 # -------------------------------------------------------------------
 
-save_table <- function(data, filename) {
+save_csv <- function(data, filename,row.names = FALSE) {
   
   dir.create(
     dirname(filename),
@@ -146,21 +163,22 @@ save_table <- function(data, filename) {
     showWarnings = FALSE
   )
   
-  write.csv(
+  write.table(
     data,
     file = filename,
-    row.names = TRUE
-  )
+    row.names = row.names,
+    sep = CSV_SEPARATOR,
+    dec = CSV_DECIMAL)
   
   invisible(filename)
   
 }
 
 # -------------------------------------------------------------------
-# 6. OBJECT EXPORT
+# 6. SAVE OBJECT RDS
 # -------------------------------------------------------------------
 
-save_object <- function(object, filename) {
+save_rds <- function(object, filename) {
   
   dir.create(
     dirname(filename),
@@ -173,6 +191,3 @@ save_object <- function(object, filename) {
   invisible(filename)
   
 }
-
-------------------------------------------------------------------------
-    

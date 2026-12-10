@@ -1,21 +1,21 @@
 
 ####################################################################################################
-# 04_hcpc_reference_2020.R
+# AUTHOR: Sebastien Demaneche
+# PROJECT: DATA INCOMPLETENESS RISK ANALYSIS
 #
-# PROJECT  : MULTIVARIATE DATA INCOMPLETENESS RISK ANALYSIS
-# PURPOSE  : Hierarchical clustering on principal components - Reference 2020
-# AUTHOR   : Sebastien Demaneche
-# VERSION  : 2.0.0
+# SCRIPT: 04_hcpc_reference_2020.R
+# PURPOSE: Hierarchical clustering on principal components - Reference 2020
 #
+# VERSION: 2026-12-09
+# 
 # DESCRIPTION:
 #   Perform HCPC on the reference PCA.
 #   Extract individual clusters and cluster centroids.
 #   Save reference clustering objects, figures and tables.
 #
 # IMPORTANT:
-#   Number of clusters remains fixed at 7.
+#    Number of clusters remains fixed at 7 (see config)
 ####################################################################################################
-
 
 # ================================================================================================
 # 1. INITIALISATION
@@ -28,16 +28,11 @@ message("============================================")
 source("./R/common/config.R")
 source("./R/common/function.R")
 
-dir.create("./Results", recursive = TRUE, showWarnings = FALSE)
-dir.create("./Outputs/Figures", recursive = TRUE, showWarnings = FALSE)
-dir.create("./Outputs/Tables", recursive = TRUE, showWarnings = FALSE)
-dir.create("./control", recursive = TRUE, showWarnings = FALSE)
-
 # ================================================================================================
 # 2. LOAD AND VALIDATE PCA MODEL
 # ================================================================================================
 
-pca_file <- "./Results/DATA_ref2020_resPCA.RDS"
+pca_file <- file.path(DIR_RESULTS, "DATA_ref2020_resPCA.RDS")
 
 if (!file.exists(pca_file)) {
   stop("PCA model not found. Run 03_pca_reference_2020.R first.")
@@ -65,7 +60,7 @@ message("\nCalculating HCPC...")
 # Historical parameter preserved
 res.hcpc_DATA_ref2020 <- FactoMineR::HCPC(
   res.pca_DATA_ref2020,
-  nb.clust = 7,
+  nb.clust = N_CLUSTERS,
   graph = FALSE
 )
 
@@ -75,10 +70,8 @@ message("HCPC successfully calculated.")
 # 4. SAVE HCPC MODEL
 # ================================================================================================
 
-saveRDS(
-  res.hcpc_DATA_ref2020,
-  "./Results/DATA_ref2020_resHCPC.RDS"
-)
+save_rds(res.hcpc_DATA_ref2020,
+         file.path(DIR_RESULTS, "DATA_ref2020_resHCPC.RDS"))
 
 # ================================================================================================
 # 5. INDIVIDUAL COORDINATES AND CLUSTERS
@@ -92,7 +85,6 @@ res.hcpc_DATA_ref2020_cor <- as.data.frame(
 )
 
 required_dimensions <- paste0("Dim.", 1:5)
-
 if (!all(required_dimensions %in% colnames(res.hcpc_DATA_ref2020_cor))) {
   stop("Expected PCA dimensions are missing from HCPC results.")
 }
@@ -111,6 +103,7 @@ res.hcpc_DATA_ref2020_cor <- res.hcpc_DATA_ref2020_cor[
   ,
   c(required_dimensions, "clust", "Country_area")
 ]
+print(head(res.hcpc_DATA_ref2020_cor))
 
 # Reference country-to-cluster correspondence
 REF_clust_DataRef2020 <- unique(
@@ -125,6 +118,8 @@ REF_clust_DataRef2020 <- REF_clust_DataRef2020[
 ]
 
 rownames(REF_clust_DataRef2020) <- NULL
+print(head(REF_clust_DataRef2020))
+print(dim(REF_clust_DataRef2020))
 
 # ================================================================================================
 # 6. CLUSTER CENTROIDS
@@ -161,6 +156,9 @@ res.hcpc_DATA_ref2020_corclust <-
     c(required_dimensions, "clust")
   ]
 
+print(head(res.hcpc_DATA_ref2020_corclust))
+print(dim(res.hcpc_DATA_ref2020_corclust))
+
 # ================================================================================================
 # 7. CONSOLIDATED INDIVIDUALS AND CENTROIDS
 # ================================================================================================
@@ -190,12 +188,16 @@ rownames(res.hcpc_DATA_ref2020_corf) <- c(
   rownames(res.hcpc_DATA_ref2020_corclust)
 )
 
+print(head(res.hcpc_DATA_ref2020_corf))
+print(dim(res.hcpc_DATA_ref2020_corf))
+
 # ================================================================================================
 # 8. HCPC DESCRIPTIVE TABLES
 # ================================================================================================
 
 res.hcpc_DATA_ref2020_desc.var <-
   res.hcpc_DATA_ref2020$desc.var
+res.hcpc_DATA_ref2020_desc.var
 
 # Save complete descriptive statistics
 saveRDS(
@@ -450,27 +452,9 @@ message("\n============================================")
 message(" HCPC REFERENCE 2020 - COMPLETED")
 message("============================================")
 
-# ### hcpc DATA_ref2020 & sauvegarde
-# res.hcpc_DATA_ref2020 = HCPC(res.pca_DATA_ref2020,nb.clust = 7)
-# saveRDS(res.hcpc_DATA_ref2020,"./Results/DATA_ref2020_resHCPC.RDS")
-# 
 # ### TABLES RESULTS HCPC DATA_ref2020
 # res.hcpc_DATA_ref2020_desc.var <- res.hcpc_DATA_ref2020$desc.var
 # res.hcpc_DATA_ref2020_desc.var
-# 
-# res.hcpc_DATA_ref2020_cor <- res.hcpc_DATA_ref2020$call$X
-# res.hcpc_DATA_ref2020_cor <- as.data.frame(res.hcpc_DATA_ref2020_cor[,c("Dim.1","Dim.2","Dim.3","Dim.4","Dim.5","clust")])
-# res.hcpc_DATA_ref2020_cor$Country_area <- row.names(res.hcpc_DATA_ref2020_cor)
-# head(res.hcpc_DATA_ref2020_cor)
-# 
-# #### LINKS between COUNTRY_AREA_ano and Clust
-# head(res.hcpc_DATA_ref2020_cor)
-# REF_clust_DataRef2020 <- res.hcpc_DATA_ref2020_cor[,c("Country_area","clust")]
-# head(REF_clust_DataRef2020)
-# REF_clust_DataRef2020 <- unique(REF_clust_DataRef2020)
-# REF_clust_DataRef2020 <- as.data.frame(REF_clust_DataRef2020)
-# head(REF_clust_DataRef2020)
-# dim(REF_clust_DataRef2020)
 # 
 # INTER <- data.table(res.hcpc_DATA_ref2020_cor)
 # table(INTER$clust)

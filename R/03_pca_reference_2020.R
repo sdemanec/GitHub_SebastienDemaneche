@@ -64,10 +64,10 @@ message("\nCalculating PCA...")
 # Historical parameters preserved
 res.pca_DATA_ref2020 <- FactoMineR::PCA(
   DATA_ref2020_PCA,
-  scale.unit = FALSE,
-  ncp = 5,
-  graph = FALSE,
-  quali.sup = 1
+  scale.unit = PCA_SCALE_UNIT,
+  ncp = N_COMPONENTS,
+  graph = TRUE,
+  quali.sup = QUALITATIVE_VARIABLES
 )
 
 message("PCA successfully calculated.")
@@ -76,10 +76,8 @@ message("PCA successfully calculated.")
 # 4. SAVE PCA MODEL
 # ================================================================================================
 
-saveRDS(
-  res.pca_DATA_ref2020,
-  "./Results/DATA_ref2020_resPCA.RDS"
-)
+save_rds(res.pca_DATA_ref2020,
+         file.path(DIR_RESULTS, "DATA_ref2020_resPCA.RDS"))
 
 message("PCA model saved.")
 
@@ -96,7 +94,7 @@ pca_var <- factoextra::fviz_pca_var(
 )
 
 ggplot2::ggsave(
-  "./Outputs/Figures/PCA_variables_map.png",
+  file.path(DIR_FIGURES, "PCA_variables_map.png"),
   plot = pca_var,
   width = 10,
   height = 8,
@@ -105,7 +103,7 @@ ggplot2::ggsave(
 
 # Variables - axes 1 and 2
 png(
-  "./Outputs/Figures/PCA_variables_axes12.png",
+  file.path(DIR_FIGURES, "PCA_variables_axes12.png"),
   width = 1200,
   height = 1000,
   res = 150
@@ -121,26 +119,9 @@ plot(
 dev.off()
 
 
-# Variables - axes 1 and 3
-png(
-  "./Outputs/Figures/PCA_variables_axes13.png",
-  width = 1200,
-  height = 1000,
-  res = 150
-)
-
-plot(
-  res.pca_DATA_ref2020,
-  axes = c(1, 3),
-  choix = "var",
-  lim.cos2.var = 0
-)
-
-dev.off()
-
 # Individuals - axes 1 and 2
 png(
-  "./Outputs/Figures/PCA_individuals_axes12.png",
+  file.path(DIR_FIGURES, "PCA_individuals_axes12.png"),
   width = 1200,
   height = 1000,
   res = 150
@@ -155,7 +136,6 @@ plot(
 
 dev.off()
 
-
 # ================================================================================================
 # 6. PCA STATISTICAL TABLES
 # ================================================================================================
@@ -167,81 +147,24 @@ res.pca_DATA_ref2020cor <- as.data.frame(
   res.pca_DATA_ref2020$var$cor
 )
 
+print(res.pca_DATA_ref2020cor[order(-res.pca_DATA_ref2020cor$Dim.1),])
+print(res.pca_DATA_ref2020cor[order(-res.pca_DATA_ref2020cor$Dim.2),])
+     
 # Eigenvalues
 res.pca_DATA_ref2020eig <- as.data.frame(
   res.pca_DATA_ref2020$eig
 )
+print(res.pca_DATA_ref2020eig)
 
 # Export correlations
-write.csv2(
-  res.pca_DATA_ref2020cor,
-  "./Outputs/Tables/PCA_reference_2020_correlations.csv",
-  row.names = TRUE
-)
+save_csv(res.pca_DATA_ref2020cor,
+         file.path(DIR_TABLES, "res.pca_DATA_ref2020cor.csv"),
+         row.names = TRUE)
 
 # Export eigenvalues
-write.csv2(
-  res.pca_DATA_ref2020eig,
-  "./Outputs/Tables/PCA_reference_2020_eigenvalues.csv",
-  row.names = TRUE
-)
-
-# Correlations sorted by dimensions
-for (dimension in paste0("Dim.", 1:3)) {
-  
-  if (dimension %in% colnames(res.pca_DATA_ref2020cor)) {
-    
-    sorted_cor <- res.pca_DATA_ref2020cor[
-      order(
-        res.pca_DATA_ref2020cor[[dimension]],
-        decreasing = TRUE
-      ),
-      ,
-      drop = FALSE
-    ]
-    
-    write.csv2(
-      sorted_cor,
-      paste0(
-        "./Outputs/Tables/PCA_reference_2020_correlations_",
-        dimension,
-        ".csv"
-      ),
-      row.names = TRUE
-    )
-  }
-}
-
-
-# ================================================================================================
-# 7. CONTROL REPORT
-# ================================================================================================
-
-pca_control <- data.frame(
-  Indicator = c(
-    "Number of individuals",
-    "Number of variables",
-    "Number of principal components",
-    "Scale unit",
-    "Supplementary qualitative variable",
-    "Missing values"
-  ),
-  Value = c(
-    nrow(DATA_ref2020_PCA),
-    ncol(DATA_ref2020_PCA),
-    5,
-    FALSE,
-    "Year",
-    sum(is.na(DATA_ref2020_PCA))
-  )
-)
-
-write.csv2(
-  pca_control,
-  "./_control/PCA_reference_2020_control.csv",
-  row.names = FALSE
-)
-
+save_csv(res.pca_DATA_ref2020eig,
+         file.path(DIR_TABLES, "res.pca_DATA_ref2020eig.csv"),
+         row.names = TRUE)
 
 # ================================================================================================
 # 8. END OF SCRIPT
@@ -252,31 +175,3 @@ cleanMem()
 message("\n============================================")
 message(" PCA REFERENCE 2020 - COMPLETED")
 message("============================================")
-
-# ### PCA DATA_ref2020 & sauvegarde
-# head(DATA_ref2020_PCA)
-# dim(DATA_ref2020_PCA)
-# colnames(DATA_ref2020_PCA)
-# res.pca_DATA_ref2020 = PCA(DATA_ref2020_PCA,scale.unit=F,ncp=5,graph=T,
-#                      quali.sup=c(1))
-# saveRDS(res.pca_DATA_ref2020,"./Results/DATA_ref2020_resPCA.RDS")
-# 
-# ### FIGURES RESULTS PCA DATA_ref2020
-# fviz_pca_var <- fviz_pca_var(res.pca_DATA_ref2020,
-#              title = "Variables factor map (PCA)")
-# fviz_pca_var
-# plot.PCA_axes12 <- plot.PCA(res.pca_DATA_ref2020, axes=c(1,2), choix="var",lim.cos2.var = 0.02)
-# plot.PCA_axes12
-# plot.PCA_axes13 <- plot.PCA(res.pca_DATA_ref2020, axes=c(1,3), choix="var",lim.cos2.var = 0)
-# plot.PCA_axes13
-# plot.PCA_ind <- plot.PCA(res.pca_DATA_ref2020, axes=c(1,2), choix="ind",lim.cos2.var = 0)
-# plot.PCA_ind
-# 
-# ### TABLES RESULTS PCA DATA_ref2020
-# res.pca_DATA_ref2020cor <- data.frame(res.pca_DATA_ref2020$var$cor)
-# head(res.pca_DATA_ref2020cor)
-# res.pca_DATA_ref2020cor[order(-res.pca_DATA_ref2020cor$Dim.1),]
-# res.pca_DATA_ref2020cor[order(-res.pca_DATA_ref2020cor$Dim.2),]
-# res.pca_DATA_ref2020cor[order(-res.pca_DATA_ref2020cor$Dim.3),]
-# res.pca_DATA_ref2020eig <- data.frame(res.pca_DATA_ref2020$eig)
-# res.pca_DATA_ref2020eig

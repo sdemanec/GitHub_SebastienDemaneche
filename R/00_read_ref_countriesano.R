@@ -69,16 +69,11 @@ rownames(REF_TRSC_countriesano) <- NULL
 # 5. SAVE RESULTS
 # ================================================================================================
 
-saveRDS(
-  REF_TRSC_countriesano,
-  file.path(DIR_RESULTS, "REF_TRSC_countriesano.RDS")
-)
+save_rds(REF_TRSC_countriesano,
+         file.path(DIR_RESULTS, "REF_TRSC_countriesano.RDS"))
 
-write.csv(
-  REF_TRSC_countriesano,
-  file.path(DIR_TABLES, "REF_TRSC_countriesano.csv"),
-  row.names = FALSE
-)
+save_csv(REF_TRSC_countriesano,
+         file.path(DIR_TABLES, "REF_TRSC_countriesano.csv"))
 
 # ================================================================================================
 # 6. FINALIZATION
