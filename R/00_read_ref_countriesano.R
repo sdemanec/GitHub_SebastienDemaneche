@@ -22,7 +22,7 @@ message("Loading anonymised country reference table...")
 # 2. READ REFERENCE DATA
 # ================================================================================================
 
-REF_TRSC_countriesano <- read_csv(FILE_COUNTRIES)
+REF_TRSC_countriesano <- read_csv(REF_COUNTRIESANO)
 
 # ================================================================================================
 # 3. DATA VALIDATION
@@ -62,8 +62,8 @@ if (anyDuplicated(REF_TRSC_countriesano$Country_area_ano)) {
 REF_TRSC_countriesano <- REF_TRSC_countriesano[
   order(REF_TRSC_countriesano$Country_area),
 ]
-
 rownames(REF_TRSC_countriesano) <- NULL
+print(head(REF_TRSC_countriesano))
 
 # ================================================================================================
 # 5. SAVE RESULTS

@@ -10,12 +10,6 @@
 # 1. PROJECT PARAMETERS
 # -------------------------------------------------------------------
 
-PROJECT_NAME <- "Data Incompleteness Risk Analysis"
-PROJECT_AUTHOR <- "Sebastien Demaneche"
-
-REFERENCE_YEAR <- 2020
-PROJECTION_YEAR <- 2025
-
 N_COMPONENTS <- 5
 N_CLUSTERS <- 7
 
@@ -27,58 +21,43 @@ PCA_SCALE_UNIT <- FALSE
 
 DIR_CONFIG <- "config"
 DIR_R <- "R"
-DIR_DATA <- "Data"
 
+DIR_DATA <- "Data"
 DIR_DATA_REFERENCE <- file.path(
   DIR_DATA, "Data_ref2020"
 )
-
 DIR_DATA_NEW <- file.path(
   DIR_DATA, "New_Data"
 )
-
-DIR_DATA_COUNTRIES <- file.path(
+DIR_REF_COUNTRIESANO <- file.path(
   DIR_DATA, "Ref_Countriesanonymised"
 )
 
-
 DIR_OUTPUTS <- "outputs"
-
 DIR_FIGURES <- file.path(
   DIR_OUTPUTS, "figures"
 )
-
 DIR_TABLES <- file.path(
   DIR_OUTPUTS, "tables"
 )
 
 DIR_RESULTS <- "Results"
 
-DIR_RESULTS_REFERENCE <- file.path(
-  DIR_RESULTS, "ref2020_PCA_HCPC"
-)
-
-DIR_RESULTS_PROJECTION <- file.path(
-  DIR_RESULTS, "new_data_predict"
-)
-
-DIR_REPORTS <- "Reports"
-
 # -------------------------------------------------------------------
 # 3. INPUT FILES
 # -------------------------------------------------------------------
 
-FILE_COUNTRIES <- file.path(
-  DIR_DATA_COUNTRIES,
+REF_COUNTRIESANO <- file.path(
+  DIR_REF_COUNTRIESANO,
   "Ref_Transcoding_Countriesanonymised.csv"
 )
 
-FILE_REFERENCE <- file.path(
+FILE_DATA_REFERENCE <- file.path(
   DIR_DATA_REFERENCE,
   "Perc_of_vessels_complet_basisData2020.csv"
 )
 
-FILE_PROJECTION <- file.path(
+FILE_DATA_NEW <- file.path(
   DIR_DATA_NEW,
   "Perc_of_vessels_complet_2025.csv"
 )
@@ -102,7 +81,7 @@ PCA_VARIABLES <- c(
   "CL4_50-99", "CL4_100-149", "CL4_p150"
 )
 
-metadata_variables <- c(
+METADATA_VARIABLES <- c(
   "Country_area_ano",
   "Year",
   "Year_max",
@@ -139,7 +118,7 @@ CSV_DECIMAL <- "."
 # 7. GRAPH PARAMETERS
 # -------------------------------------------------------------------
 
-PCA_PALETTE <- c(
+PCA_PALETTE_REF <- c(
   "#000000",
   "#FF0000",
   "#00FF00",
@@ -149,12 +128,23 @@ PCA_PALETTE <- c(
   "#9E9E9E"
 )
 
-# -------------------------------------------------------------------
-# 8. REPRODUCIBILITY
-# -------------------------------------------------------------------
-
-RANDOM_SEED <- 123
-
-options(
-  stringsAsFactors = FALSE
+PCA_PALETTE_PROJ <- c(
+  "#000000", "#404040",
+  "#FF0000", "#B22222",
+  "#00FF00", "#228B22",
+  "#0000FF", "#1F3A93",
+  "#25FDE9", "#168A8A",
+  "#DF73FF", "#666666",
+  "#9E9E9E"
 )
+
+
+# # -------------------------------------------------------------------
+# # 8. REPRODUCIBILITY
+# # -------------------------------------------------------------------
+# 
+# RANDOM_SEED <- 123
+# 
+# options(
+#   stringsAsFactors = FALSE
+# )

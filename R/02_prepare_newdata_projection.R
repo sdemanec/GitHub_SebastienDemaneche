@@ -30,7 +30,7 @@ REF_TRSC_countriesano <- readRDS(
 # 3. READ NEW DATA
 # ================================================================================================
 
-New_DATA <- read_csv(FILE_PROJECTION)
+New_DATA <- read_csv(FILE_DATA_NEW)
 print(head(New_DATA))
 message("New dataset dimensions: ", paste(dim(New_DATA), collapse = " x "))
 
@@ -39,7 +39,7 @@ message("New dataset dimensions: ", paste(dim(New_DATA), collapse = " x "))
 # ================================================================================================
 
 check_required_columns (New_DATA,c("Country_area",
-                                       metadata_variables[-1],
+                                       METADATA_VARIABLES[-1],
                                        PCA_VARIABLES[-1]),
                         data_name = "New Data")
 

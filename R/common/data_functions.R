@@ -44,7 +44,7 @@ anonymise_countries <- function(
 prepare_country_data <- function(data) {
   
   required_columns <- c(
-    metadata_variables,
+    METADATA_VARIABLES,
     PCA_VARIABLES[-1]
   )
   

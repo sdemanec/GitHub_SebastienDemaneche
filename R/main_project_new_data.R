@@ -6,6 +6,7 @@
 #####################################################################
 
 check_and_load_packages()
+create_project_directories()
 
 # 1. Initialisation du projet
 rm(list = ls())

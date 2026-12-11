@@ -47,18 +47,16 @@ check_required_columns <- function(data, required_columns, data_name = "Dataset"
 # -------------------------------------------------------------------
 
 create_project_directories <- function() {
-  
+
   directories <- c(
     DIR_OUTPUTS,
     DIR_FIGURES,
     DIR_TABLES,
-    DIR_RESULTS_REFERENCE,
-    DIR_RESULTS_PROJECTION,
-    DIR_REPORTS
-  )
-  
+    DIR_RESULTS,
+    )
+
   for (directory in directories) {
-    
+
     if (!dir.exists(directory)) {
       dir.create(
         directory,
@@ -66,11 +64,11 @@ create_project_directories <- function() {
         showWarnings = FALSE
       )
     }
-    
+
   }
-  
+
   invisible(directories)
-  
+
 }
 
 # -------------------------------------------------------------------

@@ -33,7 +33,6 @@ source("./R/common/function.R")
 # ================================================================================================
 
 pca_file <- file.path(DIR_RESULTS, "DATA_ref2020_resPCA.RDS")
-
 if (!file.exists(pca_file)) {
   stop("PCA model not found. Run 03_pca_reference_2020.R first.")
 }
@@ -83,6 +82,7 @@ message("\nExtracting individual coordinates...")
 res.hcpc_DATA_ref2020_cor <- as.data.frame(
   res.hcpc_DATA_ref2020$call$X
 )
+print(head(res.hcpc_DATA_ref2020_cor))
 
 required_dimensions <- paste0("Dim.", 1:5)
 if (!all(required_dimensions %in% colnames(res.hcpc_DATA_ref2020_cor))) {
@@ -181,13 +181,9 @@ res.hcpc_DATA_ref2020_corf <-
     order(res.hcpc_DATA_ref2020_corf$clust),
   ]
 
-# Restore individual and centroid labels
-# Existing naming convention is retained
-rownames(res.hcpc_DATA_ref2020_corf) <- c(
-  rownames(res.hcpc_DATA_ref2020_cor_plot),
-  rownames(res.hcpc_DATA_ref2020_corclust)
-)
-
+print(head(res.hcpc_DATA_ref2020_corf[
+  res.hcpc_DATA_ref2020_corf$clus == "1",
+]))
 print(head(res.hcpc_DATA_ref2020_corf))
 print(dim(res.hcpc_DATA_ref2020_corf))
 
@@ -199,56 +195,33 @@ res.hcpc_DATA_ref2020_desc.var <-
   res.hcpc_DATA_ref2020$desc.var
 res.hcpc_DATA_ref2020_desc.var
 
-# Save complete descriptive statistics
-saveRDS(
-  res.hcpc_DATA_ref2020_desc.var,
-  "./Results/DATA_ref2020_HCPC_descriptive_variables.RDS"
-)
-
+save_rds(res.hcpc_DATA_ref2020_desc.var,
+         file.path(DIR_RESULTS, "DATA_ref2020_resHCPC_descvar.RDS"))
 
 # ================================================================================================
 # 9. EXPORT TABLES
 # ================================================================================================
 
-write.csv2(
-  REF_clust_DataRef2020,
-  "./Outputs/Tables/HCPC_reference_2020_country_clusters.csv",
-  row.names = FALSE
-)
+save_csv(REF_clust_DataRef2020,
+         file.path(DIR_TABLES,"REF_clust_DataRef2020.csv"))
+save_rds(REF_clust_DataRef2020,
+         file.path(DIR_RESULTS,"REF_clust_DataRef2020.RDS"))
 
-write.csv2(
-  res.hcpc_DATA_ref2020_cor,
-  "./Outputs/Tables/HCPC_reference_2020_individuals.csv",
-  row.names = FALSE
-)
+save_csv(res.hcpc_DATA_ref2020_cor,
+         file.path(DIR_TABLES,"DATA_ref2020_resHCPC_cor.csv"))
+save_rds(res.hcpc_DATA_ref2020_cor,
+         file.path(DIR_RESULTS,"DATA_ref2020_resHCPC_cor.RDS"))
 
-write.csv2(
-  res.hcpc_DATA_ref2020_corclust,
-  "./Outputs/Tables/HCPC_reference_2020_centroids.csv",
-  row.names = TRUE
-)
+save_csv(res.hcpc_DATA_ref2020_corclust,
+         file.path(DIR_TABLES,"DATA_ref2020_resHCPC_corclust.csv"))
+save_rds(res.hcpc_DATA_ref2020_corclust,
+         file.path(DIR_RESULTS,"DATA_ref2020_resHCPC_corclust.RDS"))
 
-write.csv2(
-  res.hcpc_DATA_ref2020_corf,
-  "./Outputs/Tables/HCPC_reference_2020_individuals_centroids.csv",
-  row.names = TRUE
-)
-
-# Cluster population
-cluster_population <- as.data.frame(
-  table(res.hcpc_DATA_ref2020_cor$clust)
-)
-
-colnames(cluster_population) <- c(
-  "Cluster",
-  "Number_of_individuals"
-)
-
-write.csv2(
-  cluster_population,
-  "./Outputs/Tables/HCPC_reference_2020_cluster_population.csv",
-  row.names = FALSE
-)
+save_csv(res.hcpc_DATA_ref2020_corf,
+         file.path(DIR_TABLES,"DATA_ref2020_resHCPC_corf.csv"),
+         row.names = TRUE)
+save_rds(res.hcpc_DATA_ref2020_corf,
+         file.path(DIR_RESULTS,"DATA_ref2020_resHCPC_corf.RDS"))
 
 # ================================================================================================
 # 10. HCPC FIGURES
@@ -258,7 +231,7 @@ message("\nGenerating HCPC figures...")
 
 # Cluster maps - axes 1 and 2
 png(
-  "./Outputs/Figures/HCPC_reference_2020_axes12.png",
+  file.path(DIR_FIGURES, "plot.HCPC_ref2020_axes12.png"),
   width = 1200,
   height = 1000,
   res = 150
@@ -273,39 +246,20 @@ plot(
 
 dev.off()
 
-# Cluster maps - axes 1 and 3
-png(
-  "./Outputs/Figures/HCPC_reference_2020_axes13.png",
-  width = 1200,
-  height = 1000,
-  res = 150
-)
-
-plot(
-  res.hcpc_DATA_ref2020,
-  axes = c(1, 3),
-  choice = "map",
-  draw.tree = FALSE
-)
-
-dev.off()
-
 # Dendrogram
 p_hcpc_dend <- factoextra::fviz_dend(
   res.hcpc_DATA_ref2020,
   cex = 0.7,
-  palette = c(
-    "#000000", "#FF0000", "#00FF00", "#0000FF",
-    "#25FDE9", "#DF73FF", "#9E9E9E"
-  ),
+  palette = PCA_PALETTE_REF,
   rect = TRUE,
   rect_fill = TRUE,
   rect_border = "#000000",
   labels_track_height = 500
 )
+p_hcpc_dend
 
 ggplot2::ggsave(
-  "./Outputs/Figures/HCPC_reference_2020_dendrogram.png",
+  file.path(DIR_FIGURES, "HCPC_reference_2020_dendrogam.png"),
   plot = p_hcpc_dend,
   width = 14,
   height = 10,
@@ -317,41 +271,39 @@ p_hcpc_cluster <- factoextra::fviz_cluster(
   res.hcpc_DATA_ref2020,
   repel = TRUE,
   show.clust.cent = TRUE,
-  palette = c(
-    "#000000", "#FF0000", "#00FF00", "#0000FF",
-    "#25FDE9", "#DF73FF", "#9E9E9E"
-  ),
+  palette = PCA_PALETTE_REF,
   ggtheme = ggplot2::theme_minimal(),
-  main = "Reference clusters 2020"
+  main = "Map reference clusters 2020"
 )
+p_hcpc_cluster
 
 ggplot2::ggsave(
-  "./Outputs/Figures/HCPC_reference_2020_cluster_map.png",
+  file.path(DIR_FIGURES, "HCPC_reference_2020_cluster_map.png"),
   plot = p_hcpc_cluster,
   width = 12,
   height = 9,
   dpi = 300
 )
 
-
 # Individual cluster map with convex hulls
+ggpubr::show_point_shapes() 
 p_hcpc_hull <- ggpubr::ggscatter(
   res.hcpc_DATA_ref2020_corf,
   "Dim.1",
   "Dim.2",
   color = "clust",
   size = 5,
-  palette = c(
-    "#000000", "#FF0000", "#00FF00", "#0000FF",
-    "#25FDE9", "#DF73FF", "#9E9E9E"
-  ),
+  palette = PCA_PALETTE_REF,
   shape = "clust",
   label = rownames(res.hcpc_DATA_ref2020_corf),
   font.label = 12,
   repel = TRUE,
   ellipse = FALSE,
+  ellipse.type = "convex",
+  ellipse.alpha = 0.2,
+  ellipse.level = 0.95,
   mean.point = FALSE,
-  main = "Reference clusters 2020",
+  main = "Map reference clusters 2020",
   xlab = "Dim1 (36.2%)",
   ylab = "Dim2 (15.5%)",
   ggtheme = ggplot2::theme_minimal()
@@ -371,13 +323,15 @@ p_hcpc_hull <- ggpubr::ggscatter(
     linewidth = 0.05,
     show.legend = FALSE
   ) +
+  ggplot2::scale_shape_manual(values = c(1,2,3,4,5,6,7)) + 
   ggplot2::coord_cartesian(
     xlim = c(-125, 100),
     ylim = c(-80, 100)
   )
+p_hcpc_hull
 
 ggplot2::ggsave(
-  "./Outputs/Figures/HCPC_reference_2020_convex_hulls.png",
+  file.path(DIR_FIGURES, "HCPC_reference_2020_cluster_map_convex.png"),
   plot = p_hcpc_hull,
   width = 12,
   height = 9,
@@ -385,172 +339,11 @@ ggplot2::ggsave(
 )
 
 # ================================================================================================
-# 11. CONTROL REPORT
+# 11. FINAL
 # ================================================================================================
-
-hcpc_control <- data.frame(
-  Indicator = c(
-    "Number of individuals",
-    "Number of clusters requested",
-    "Number of clusters obtained",
-    "Number of cluster centroids",
-    "Missing cluster assignments"
-  ),
-  Value = c(
-    nrow(res.hcpc_DATA_ref2020_cor),
-    7,
-    length(unique(res.hcpc_DATA_ref2020_cor$clust)),
-    nrow(res.hcpc_DATA_ref2020_corclust),
-    sum(is.na(res.hcpc_DATA_ref2020_cor$clust))
-  )
-)
-
-write.csv2(
-  hcpc_control,
-  "./_control/HCPC_reference_2020_control.csv",
-  row.names = FALSE
-)
-
-# ================================================================================================
-# 12. SAVE OBJECTS REQUIRED FOR 2025 PROJECTION
-# ================================================================================================
-
-saveRDS(
-  REF_clust_DataRef2020,
-  "./Results/REF_clust_DataRef2020.RDS"
-)
-
-saveRDS(
-  res.hcpc_DATA_ref2020_corclust,
-  "./Results/HCPC_reference_2020_centroids.RDS"
-)
-
-saveRDS(
-  res.hcpc_DATA_ref2020_corf,
-  "./Results/HCPC_reference_2020_plot_data.RDS"
-)
-
-
-# ================================================================================================
-# 13. FINAL CONTROLS
-# ================================================================================================
-
-if (anyDuplicated(REF_clust_DataRef2020$Country_area)) {
-  stop("Duplicate country identifiers in reference cluster correspondence.")
-}
-
-if (anyNA(REF_clust_DataRef2020$clust)) {
-  warning("Some reference individuals have no cluster assignment.")
-}
-
-message("\nCluster distribution:")
-print(table(res.hcpc_DATA_ref2020_cor$clust))
 
 cleanMem()
 
 message("\n============================================")
 message(" HCPC REFERENCE 2020 - COMPLETED")
 message("============================================")
-
-# ### TABLES RESULTS HCPC DATA_ref2020
-# res.hcpc_DATA_ref2020_desc.var <- res.hcpc_DATA_ref2020$desc.var
-# res.hcpc_DATA_ref2020_desc.var
-# 
-# INTER <- data.table(res.hcpc_DATA_ref2020_cor)
-# table(INTER$clust)
-# res.hcpc_DATA_ref2020_corclust <- INTER[,.(Dim.1=mean(Dim.1,na.rm=TRUE),Dim.2=mean(Dim.2,na.rm=TRUE),Dim.3=mean(Dim.3,na.rm=TRUE),
-#                         Dim.4=mean(Dim.4,na.rm=TRUE),Dim.5=mean(Dim.5,na.rm=TRUE)),(clust)]
-# res.hcpc_DATA_ref2020_corclust <- res.hcpc_DATA_ref2020_corclust[,c("Dim.1","Dim.2","Dim.3","Dim.4","Dim.5","clust")]
-# res.hcpc_DATA_ref2020_corclust <- data.frame(res.hcpc_DATA_ref2020_corclust)
-# res.hcpc_DATA_ref2020_corclust <- res.hcpc_DATA_ref2020_corclust[order(res.hcpc_DATA_ref2020_corclust$clust),]
-# dim(res.hcpc_DATA_ref2020_corclust)
-# table(res.hcpc_DATA_ref2020_corclust$clust)
-# res.hcpc_DATA_ref2020_corclust$clust <- as.character(res.hcpc_DATA_ref2020_corclust$clust)
-# table(res.hcpc_DATA_ref2020_corclust$clust)
-# head(res.hcpc_DATA_ref2020_corclust)
-# res.hcpc_DATA_ref2020_corclust <- as.data.frame(res.hcpc_DATA_ref2020_corclust[,c("Dim.1","Dim.2","Dim.3","Dim.4","Dim.5","clust")])
-# row.names(res.hcpc_DATA_ref2020_corclust)<-res.hcpc_DATA_ref2020_corclust$clust
-# res.hcpc_DATA_ref2020_corclust
-# rm(INTER)
-# cleanMem()
-# 
-# colnames(res.hcpc_DATA_ref2020_cor)
-# colnames(res.hcpc_DATA_ref2020_corclust)
-# head(res.hcpc_DATA_ref2020_cor)
-# head(res.hcpc_DATA_ref2020_corclust)
-# res.hcpc_DATA_ref2020_cor <- as.data.frame(res.hcpc_DATA_ref2020_cor[,c("Dim.1","Dim.2","Dim.3","Dim.4","Dim.5","clust")])
-# colnames(res.hcpc_DATA_ref2020_cor)
-# colnames(res.hcpc_DATA_ref2020_corclust)
-# head(res.hcpc_DATA_ref2020_cor)
-# head(res.hcpc_DATA_ref2020_corclust)
-# 
-# res.hcpc_DATA_ref2020_corf <- rbind(res.hcpc_DATA_ref2020_cor,res.hcpc_DATA_ref2020_corclust)
-# res.hcpc_DATA_ref2020_corf <- res.hcpc_DATA_ref2020_corf[order(res.hcpc_DATA_ref2020_corf$clust),]
-# table(res.hcpc_DATA_ref2020_corf$clust)
-# head(res.hcpc_DATA_ref2020_corf)
-# 
-# ### FIGURES RESULTS HCPC DATA_ref2020
-# png("plot.HCPC_axes12.png", width = 1200, height = 1000, res = 150)
-# plot(res.hcpc_DATA_ref2020,axes=c(1,2),choice="map",draw.tree=FALSE)
-# dev.off()
-# img <- readPNG("plot.HCPC_axes12.png")
-# grid.newpage()
-# grid.raster(img)
-# 
-# png("plot.HCPC_axes13.png", width = 1200, height = 1000, res = 150)
-# plot(res.hcpc_DATA_ref2020,axes=c(1,3),choice="map",draw.tree=FALSE)
-# dev.off()
-# img <- readPNG("plot.HCPC_axes13.png")
-# grid.newpage()
-# grid.raster(img)
-# 
-# fviz_dend <- fviz_dend(res.hcpc_DATA_ref2020, 
-#           cex = 0.7,                     # Taille du text
-#           #palette = "jco",               # Palette de couleur ?ggpubr::ggpar
-#           palette = c("#000000", "#FF0000", "#00FF00", "#0000FF",
-#                       "#25FDE9", "#DF73FF", "#9E9E9E"),
-#           rect = TRUE, rect_fill = TRUE, # Rectangle autour des groupes
-#           rect_border = c("#000000"),           # Couleur du rectangle
-#           labels_track_height = 500      # Augment l'espace pour le texte
-# )
-# fviz_dend
-# 
-# fviz_cluster <- fviz_cluster(res.hcpc_DATA_ref2020,
-#              repel = TRUE,            # Evite le chevauchement des textes
-#              show.clust.cent = TRUE, # Montre le centre des clusters
-#              #palette = "jco",         # Palette de couleurs, voir ?ggpubr::ggpar
-#              palette = c("#000000", "#FF0000", "#00FF00", "#0000FF",
-#                          "#25FDE9", "#DF73FF", "#9E9E9E", "#D1B606"),
-#              ggtheme = theme_minimal(),
-#              main = "Cluster map"
-# )
-# fviz_cluster
-
-# ggpubr::show_point_shapes() 
-# p <- ggpubr::ggscatter(res.hcpc_DATA_ref2020_corf, "Dim.1", "Dim.2", 
-#                        color="clust", size = 5, 
-#                        palette = c("#000000", "#FF0000", "#00FF00", "#0000FF","#25FDE9", "#DF73FF", "#9E9E9E"), 
-#                        shape = "clust",
-#                        point = "point" %in% c("point", "text"), 
-#                        label = rownames(res.hcpc_DATA_ref2020_corf), 
-#                        font.label = 12, repel = TRUE, 
-#                        ellipse = FALSE, ellipse.type = "convex", 
-#                        ellipse.alpha = 0.2, ellipse.level = 0.95, 
-#                        mean.point=FALSE, 
-#                        main = "Clusters map init", xlab = "Dim1 (36.2%)", ylab = "Dim2 (15.5%)", 
-#                        ggtheme = theme_minimal() ) 
-# p <- p + 
-#   geom_mark_hull(
-#     data = res.hcpc_DATA_ref2020_cor,
-#     aes(x = Dim.1, y = Dim.2, group = clust, fill = clust,color=clust), 
-#     concavity = 4,
-#     expand = unit(2, "mm"),
-#     alpha = 0.15, 
-#     linewidth = 0.05,
-#     show.legend = FALSE
-#   ) + 
-#   scale_shape_manual(values = c(1,2,3,4,5,6,7)) + 
-#   coord_cartesian( 
-#     xlim = c(-125, 100), 
-#     ylim = c(-80, 100))
-# p

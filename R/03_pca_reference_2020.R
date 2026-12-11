@@ -92,6 +92,7 @@ pca_var <- factoextra::fviz_pca_var(
   res.pca_DATA_ref2020,
   title = "Variables factor map (PCA)"
 )
+pca_var
 
 ggplot2::ggsave(
   file.path(DIR_FIGURES, "PCA_variables_map.png"),

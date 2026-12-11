@@ -30,7 +30,7 @@ REF_TRSC_countriesano <- readRDS(
 # 3. READ REFERENCE DATA 2020
 # ================================================================================================
 
-DATA_ref2020 <- read_csv(FILE_REFERENCE)
+DATA_ref2020 <- read_csv(FILE_DATA_REFERENCE)
 print(head(DATA_ref2020))
 message("2020Reference Dataset Dimensions: ", paste(dim(DATA_ref2020), collapse = " x "))
 
@@ -39,7 +39,7 @@ message("2020Reference Dataset Dimensions: ", paste(dim(DATA_ref2020), collapse 
 # ================================================================================================
 
 check_required_columns (DATA_ref2020,c("Country_area",
-                                       metadata_variables[-1],
+                                       METADATA_VARIABLES[-1],
                                        PCA_VARIABLES[-1]),
                         data_name = "Reference Data 2020")
 
