@@ -96,8 +96,6 @@ assign_reference_clusters <- function(
     projected_countries
   )
   
-  projected$Country_area <- rownames(projected)
-  
   if (!is.null(country_mapping)) {
     
     projected$Country_area <- ifelse(
