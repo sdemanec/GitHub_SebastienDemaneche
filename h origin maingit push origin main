@@ -1,0 +1,23 @@
+[33me37459d[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mrefactor-r-script[m[33m, [m[1;31morigin/refactor-r-script[m[33m)[m Continue restructuring the R script to generalize and operationalize the workflow, using the 2020 dataset as a reference dataset and projecting new data onto the reference framework of 2020 PCA/HCPC.
+[33m96d271a[m Continue restructuring the R script to generalize and operationalize the workflow, using the 2020 dataset as a reference dataset and projecting new data onto the reference framework of 2020 PCA/HCPC.
+[33md688943[m Continue restructuring the R script to generalize and operationalize the workflow, using the 2020 dataset as a reference dataset and projecting new data onto the reference framework of 2020 PCA/HCPC.
+[33m41aadd6[m Continue restructuring the R script to generalize and operationalize the workflow, using the 2020 dataset as a reference dataset and projecting new data onto the reference framework of 2020 PCA/HCPC.
+[33m19e3e44[m Continue restructuring the R script to generalize and operationalize the workflow, using the 2020 dataset as a reference dataset and projecting new data onto the reference framework of 2020 PCA/HCPC.
+[33m99003f6[m Continue restructuring the R script to generalize and operationalize the workflow, using the 2020 dataset as a reference dataset and projecting new data onto the reference framework of 2020 PCA/HCPC.
+[33m6326680[m Continue restructuring the R script to generalize and operationalize the workflow, using the 2020 dataset as a reference dataset and projecting new data onto the reference framework of 2020 PCA/HCPC.
+[33m8507afe[m[33m ([m[1;31morigin/refactor-r-script_sauv20261208[m[33m, [m[1;32mrefactor-r-script_sauv20261208[m[33m, [m[1;32mbackup/refactor-r-script_sauv20261208[m[33m)[m Continue restructuring the R script to generalize and operationalize the workflow, using the 2020 dataset as a reference dataset and projecting new data onto the reference framework of 2020 PCA/HCPC.
+[33m085e68d[m Continue restructuring the R script to generalize and operationalize the workflow, using the 2020 dataset as a reference dataset and projecting new data onto the reference framework of 2020 PCA/HCPC.
+[33md249752[m Continue restructuring the R script to generalize and operationalize the workflow, using the 2020 dataset as a reference dataset and projecting new data onto the reference framework of 2020 PCA/HCPC.
+[33me32ed33[m Continue restructuring the R script to generalize and operationalize the workflow, using the 2020 dataset as a reference dataset and projecting new data onto the reference framework of 2020 PCA/HCPC.
+[33m8748ecd[m Continue restructuring the R script to generalize and operationalize the workflow, using the 2020 dataset as a reference dataset and projecting new data onto the reference framework of 2020 PCA/HCPC.
+[33mc3a2454[m Continue restructuring the R script to generalize and operationalize the workflow, using the 2020 dataset as a reference dataset and projecting new data onto the reference framework of 2020 PCA/HCPC.
+[33m51ddc2d[m Continue restructuring the R script to generalize and operationalize the workflow, using the 2020 dataset as a reference dataset and projecting new data onto the reference framework of 2020 PCA/HCPC.
+[33mfc42812[m Continue restructuring the R script to generalize and operationalize the workflow, using the 2020 dataset as a reference dataset and projecting new data onto the reference framework of 2020 PCA/HCPC.
+[33ma33a81c[m Complement of the R-script "05_project_new_year"
+[33m238f156[m Start restructuring the R script to generalize and operationalize the workflow, using the 2020 dataset as a reference dataset and projecting new data onto the reference framework of 2020 PCA/HCPC.
+[33mc3d12c8[m Data preparation and PCA input validation
+[33m758e5f7[m Update 01_data_audit.html & 01_data_audit.tex
+[33m1e19704[m Update data audit R Markdown report
+[33m1a4d1f2[m Add R-MarkDown file
+[33med720c7[m chore: add RStudio project configuration
+[33meab6609[m chore: protect confidential data and local outputs

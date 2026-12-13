@@ -20,25 +20,41 @@
 # 1. INITIALIZATION
 # ================================================================================================
 
-source("./R/common/config.R")
-source("./R/common/function.R")
-
 message("Starting projection of new-year data...")
 
 # ================================================================================================
 # 2. LOAD REFERENCE OBJECTS
 # ================================================================================================
 
+### DATA_ref2020_resPCA
+res.pca_DATA_ref2020 <- file.path(DIR_RESULTS,"DATA_ref2020_resPCA.RDS")
+if (!file.exists(res.pca_DATA_ref2020)) {
+   stop("PCA Reference 2020 not available ",
+        "Run main_ref2020.R beforehand")
+}
+
 res.pca_DATA_ref2020 <- readRDS(
   file.path(DIR_RESULTS,"DATA_ref2020_resPCA.RDS")
 )
 res.pca_DATA_ref2020
 
+### DATA_ref2020_resPCA
+res.hcpc_DATA_ref2020 <- file.path(DIR_RESULTS,"DATA_ref2020_resHCPC.RDS")
+if (!file.exists(res.hcpc_DATA_ref2020)) {
+  stop("HCPC Reference 2020 not available ",
+       "Run main_ref2020.R beforehand")
+}
 res.hcpc_DATA_ref2020 <- readRDS(
   file.path(DIR_RESULTS,"DATA_ref2020_resHCPC.RDS")
 )
 res.hcpc_DATA_ref2020
 
+### REF_clust_DataRef2020
+REF_clust_DataRef2020 <- file.path(DIR_RESULTS,"REF_clust_DataRef2020.RDS")
+if (!file.exists(REF_clust_DataRef2020)) {
+  stop("Table Ref_Clusters reference 2020 not available.",
+       "Run main_ref2020.R beforehand.")
+}
 REF_clust_DataRef2020 <- readRDS(
   file.path(DIR_RESULTS,"REF_clust_DataRef2020.RDS")
 )
@@ -50,6 +66,12 @@ message("Reference PCA and HCPC successfully loaded.")
 # 3. LOAD NEW DATA
 # ================================================================================================
 
+### New_DATA_PCA
+New_DATA_PCA <- file.path(DIR_RESULTS,"New_DATA_PCA.RDS")
+if (!file.exists(New_DATA_PCA)) {
+  stop("New Data not available.",
+       "Run 02_prepare_newdata_projection.R beforehand.")
+}
 New_DATA_PCA <- readRDS(
   file.path(DIR_RESULTS,"New_DATA_PCA.RDS")
 )
@@ -240,6 +262,12 @@ save_rds(res.predict_New_DATA_corf,
 
 message("Combining reference and projected observations...")
 
+### DATA_ref2020_resHCPC_cor
+res.hcpc_DATA_ref2020_cor <- file.path(DIR_RESULTS,"DATA_ref2020_resHCPC_cor.RDS")
+if (!file.exists(res.hcpc_DATA_ref2020_cor)) {
+  stop("HCPC cor Reference 2020 not available ",
+       "Run main_ref2020.R beforehand")
+}
 res.hcpc_DATA_ref2020_cor <- readRDS(
   file.path(DIR_RESULTS, "DATA_ref2020_resHCPC_cor.RDS"))
 print(head(res.hcpc_DATA_ref2020_cor))
@@ -282,9 +310,15 @@ save_rds(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor,
          file.path(DIR_RESULTS,
                    "res.hcpc_DATA_ref2020_vs_res.predict_New_Data_cor.RDS"))
 
+### DATA_ref2020_resHCPC_corf
+res.hcpc_DATA_ref2020_corf <- file.path(DIR_RESULTS,"DATA_ref2020_resHCPC_corf.RDS")
+if (!file.exists(res.hcpc_DATA_ref2020_corf)) {
+  stop("HCPC corf Reference 2020 not available ",
+       "Run main_ref2020.R beforehand")
+}
 res.hcpc_DATA_ref2020_corf <- readRDS(
   file.path(DIR_RESULTS, "DATA_ref2020_resHCPC_corf.RDS"))
-print(head(DATA_ref2020_resHCPC_corf))
+print(head(res.hcpc_DATA_ref2020_corf))
 
 # Remove unidentified new observations from comparison plots
 print(table(res.predict_New_DATA_corf$clust))
@@ -322,7 +356,6 @@ save_rds(res.hcpc_DATA_ref2020_vs_res.predict_New_Data_corf,
 # ================================================================================================
 
 message("Generating comparison figures...")
-
 
 ggpubr::show_point_shapes()
 p <- ggpubr::ggscatter(

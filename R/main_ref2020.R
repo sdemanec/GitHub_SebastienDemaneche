@@ -5,13 +5,14 @@
 # Auteur : Sebastien Demaneche
 #####################################################################
 
-check_and_load_packages()
-create_project_directories()
-
 # 1. Initialisation du projet
 rm(list = ls())
 source("R/common/config.R")
 source("R/common/function.R")
+source("R/common/data_functions.R")
+
+check_and_load_packages()
+create_project_directories()
 
 # 2. Lecture du référentiel pays
 source("R/00_read_ref_countriesano.R")

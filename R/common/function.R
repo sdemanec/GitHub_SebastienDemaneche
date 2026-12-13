@@ -52,7 +52,7 @@ create_project_directories <- function() {
     DIR_OUTPUTS,
     DIR_FIGURES,
     DIR_TABLES,
-    DIR_RESULTS,
+    DIR_RESULTS
     )
 
   for (directory in directories) {
